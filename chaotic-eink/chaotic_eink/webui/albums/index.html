@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later
+     Chaotic Screen Manager, created by ChaoticSPARTAN1.
+     Additional terms (GPL-3.0 section 7, author credit): see NOTICE.md in the project root. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaotic Photo Albums</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><span class="word">CHAOTIC</span><span class="sub">PHOTO ALBUMS</span></div>
+  <button id="new-album" class="primary wide">+ New album</button>
+  <nav id="album-list" aria-label="Albums"></nav>
+  <p class="foot">Photos live in <code>~/Pictures/Chaotic Albums</code>. Originals are never changed.</p>
+</aside>
+
+<main id="main">
+  <section id="empty" class="hidden">
+    <h1>Make your first album</h1>
+    <p>Albums become a slideshow on the E-Ink (and an animated one on the Pixel).</p>
+    <button class="primary" id="empty-new">+ New album</button>
+  </section>
+
+  <section id="album" class="hidden">
+    <header class="album-head">
+      <div>
+        <h1 id="album-name"></h1>
+        <p id="album-meta" class="muted"></p>
+      </div>
+      <div class="head-actions">
+        <button id="show-eink" class="primary">Show on E-Ink</button>
+        <button id="show-pixel">Show on Pixel</button>
+        <button id="retune-all" title="Reprocess every photo from its untouched original">Re-tune all</button>
+        <button id="rename">Rename</button>
+        <button id="delete" class="danger">Delete</button>
+      </div>
+    </header>
+
+    <div class="settings">
+      <label>Next photo every
+        <select id="interval">
+          <option value="60">1 minute</option><option value="120">2 minutes</option>
+          <option value="300">5 minutes</option><option value="600">10 minutes</option>
+          <option value="1800">30 minutes</option><option value="3600">1 hour</option>
+          <option value="10800">3 hours</option><option value="21600">6 hours</option>
+          <option value="86400">1 day</option>
+        </select></label>
+      <label>Order
+        <select id="order"><option value="sequence">In order</option><option value="shuffle">Shuffle</option></select></label>
+      <label>Caption
+        <select id="caption"><option value="none">None</option><option value="caption">Photo caption</option>
+          <option value="date">Date taken</option><option value="album">Album name</option></select></label>
+    </div>
+
+    <div id="drop" class="drop" tabindex="0">
+      <strong>Drop photos or whole folders here</strong>
+      <span class="muted">JPEG, PNG, WebP, BMP, GIF, TIFF · each one is auto-tuned for E-Ink</span>
+      <div class="drop-actions">
+        <button id="browse" class="primary">Browse Pictures, Downloads, SD &amp; USB</button>
+        <label class="button">Add photos<input id="pick-files" type="file" accept="image/*" multiple hidden></label>
+        <label class="button">Add a folder<input id="pick-folder" type="file" webkitdirectory multiple hidden></label>
+      </div>
+      <div id="progress" class="muted"></div>
+    </div>
+
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="editor" class="hidden" aria-label="Photo editor">
+    <header class="album-head">
+      <div>
+        <button id="back" class="ghost">← Back to album</button>
+        <h1 id="photo-name"></h1>
+      </div>
+      <div class="head-actions">
+        <button id="auto" title="Recompute the auto values from the original; your changes stay">Auto-tune again</button>
+        <button id="auto-frame" title="Drop the hand framing">Auto frame</button>
+        <button id="reset" title="Drop every manual change">Reset to auto</button>
+        <button id="hide">Hide</button>
+        <button id="cover">Set as cover</button>
+        <button id="remove" class="danger">Remove</button>
+      </div>
+    </header>
+    <div class="edit-grid">
+      <div class="previews">
+        <figure class="main-preview"><figcaption>E-Ink <span id="busy" class="muted"></span></figcaption>
+          <img id="eink" class="eink" alt="E-Ink preview"></figure>
+        <figure><figcaption>Original (untouched) <span class="muted">· click to set the crop centre</span></figcaption>
+          <div class="orig-wrap"><img id="orig" alt="original"><span id="focus-dot"></span></div></figure>
+        <figure><figcaption>Pixel</figcaption><img id="pixel" class="pixel" alt="Pixel preview"></figure>
+      </div>
+      <form id="controls" class="controls">
+        <label>Caption <input id="photo-caption" type="text" maxlength="120" placeholder="Shown when the album caption is set to 'Photo caption'"></label>
+        <div class="row"><label>Dithering
+          <select id="dither"><option value="atkinson">Atkinson (photos, clean whites)</option>
+            <option value="floyd">Floyd–Steinberg (smooth gradients)</option>
+            <option value="ordered">Ordered (pattern, retro)</option>
+            <option value="threshold">Threshold (text, logos)</option></select></label>
+          <label>Fit <select id="fit"><option value="cover">Fill (crop)</option><option value="contain">Whole photo</option></select></label>
+          <label>Backdrop <select id="pad"><option value="blur">Soft blur</option><option value="white">White</option><option value="black">Black</option></select></label></div>
+        <p class="muted small" id="frame-note"></p>
+        <div id="sliders"></div>
+        <div class="row">
+          <button type="button" id="rot-left">⟲ Rotate</button>
+          <button type="button" id="rot-right">⟳ Rotate</button>
+          <label class="check"><input type="checkbox" id="invert"> Invert</label>
+        </div>
+        <p class="muted small" id="reviewed"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h2 id="modal-title"></h2>
+    <p id="modal-text" class="muted"></p>
+    <input id="modal-input" type="text" maxlength="60" class="hidden">
+    <div class="modal-actions"><button id="modal-cancel">Cancel</button><button id="modal-ok" class="primary">OK</button></div>
+  </div>
+</div>
+
+<div id="browser" class="modal hidden" role="dialog" aria-modal="true" aria-label="Add photos">
+  <div class="modal-box wide">
+    <div class="br-head">
+      <div><h2>Add photos to <span id="br-album"></span></h2><p id="br-path" class="muted small"></p></div>
+      <div class="head-actions">
+        <button id="br-up">↑ Up</button>
+        <button id="br-folder" class="primary">Add whole folder</button>
+        <button id="br-add" class="primary">Add selected (0)</button>
+        <button id="br-close">Close</button>
+      </div>
+    </div>
+    <div id="br-list" class="br-list"></div>
+  </div>
+</div>
+
+<div id="padhints" class="padhints hidden"></div>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

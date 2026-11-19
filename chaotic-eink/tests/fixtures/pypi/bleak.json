@@ -1,0 +1,19 @@
+{
+"info": {
+"name": "bleak",
+"version": "3.1.0"
+},
+"releases": {
+"0.22.3": [
+{
+"filename": "bleak-0.22.3-py3-none-any.whl",
+"url": "https://files.pythonhosted.org/packages/0a/ce/3adf9e742bb22e4a4b3435f24111cb46a1d12731ba655ee00bb5ab0308cc/bleak-0.22.3-py3-none-any.whl",
+"digests": {
+"sha256": "1e62a9f5e0c184826e6c906e341d8aca53793e4596eeaf4e0b191e7aca5c461c"
+},
+"requires_python": "<3.14,>=3.8",
+"yanked": false
+}
+]
+}
+}

@@ -1,0 +1,5 @@
+# Pinned private CPython (python-build-standalone "install_only", x86_64 glibc). Checked 2026-11-14
+# against the release's GitHub asset digest. bootstrap-python.sh refuses any other hash.
+URL=https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16%2B20261110-x86_64-unknown-linux-gnu-install_only.tar.gz
+SHA256=c2f87d4b4e8db3abddb0f116c6ccfc503d0cbdbb9ee8faacddad1b679ec12e99
+VERSION=3.12.16+20261110

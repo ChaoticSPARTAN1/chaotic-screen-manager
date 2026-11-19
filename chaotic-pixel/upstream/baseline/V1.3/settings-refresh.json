@@ -1,0 +1,80 @@
+{
+  "build": "20261103-v1.3",
+  "doNotDisturb": false,
+  "fpsBridge": {
+    "activeApplication": false,
+    "appId": "",
+    "applicationScopeProvider": true,
+    "csvPath": "",
+    "csvSelected": false,
+    "enabled": true,
+    "gaming": false,
+    "identityVerified": false,
+    "originalV12DesktopSampler": true,
+    "parentPid": "<redacted>",
+    "pids": [],
+    "state": "idle"
+  },
+  "ignoredCompositorSamples": 17,
+  "ok": true,
+  "powerLifecycle": {
+    "inhibitorHeld": true,
+    "lastError": "",
+    "lastResult": {},
+    "preparing": false,
+    "serviceBound": true,
+    "source": "",
+    "stopping": false
+  },
+  "resourceOptimization": {
+    "connectedWatchdogMs": 15000,
+    "disconnectedRetryMs": 1000,
+    "fpsSamplingMs": 100,
+    "serialCalls": 84149,
+    "serialEnumerations": 3399,
+    "serialSuppressed": 80750,
+    "timeZoneBuilds": 1,
+    "timeZoneRequests": 43242,
+    "udevEventBatches": 4,
+    "udevMonitor": true
+  },
+  "thresholdPercentagePoints": 6,
+  "uiLanguage": "en",
+  "version": "V1.3",
+  "weather": {
+    "city": "<redacted>",
+    "cityDate": "<redacted>",
+    "cityTimeZone": "<redacted>",
+    "currentCacheSeconds": 1800,
+    "currentCode": "<redacted>",
+    "currentKind": "<redacted>",
+    "currentSource": "<redacted>",
+    "currentValid": true,
+    "forecast": [
+      {
+        "code": "<redacted>",
+        "date": "<redacted>",
+        "kind": "<redacted>"
+      },
+      {
+        "code": "<redacted>",
+        "date": "<redacted>",
+        "kind": "<redacted>"
+      },
+      {
+        "code": "<redacted>",
+        "date": "<redacted>",
+        "kind": "<redacted>"
+      }
+    ],
+    "forecastCacheSeconds": 3600,
+    "forecastValid": true,
+    "inFlight": 0,
+    "lastError": "",
+    "latitude": "<redacted>",
+    "longitude": "<redacted>",
+    "pollSeconds": 300,
+    "requests": 0,
+    "staleRepliesRejected": 0
+  }
+}

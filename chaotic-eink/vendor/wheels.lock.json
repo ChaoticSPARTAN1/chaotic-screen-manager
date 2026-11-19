@@ -1,0 +1,653 @@
+{
+ "natives": {
+  "cp311": [
+   {
+    "filename": "aiohttp-3.14.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "aiohttp",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "aiohappyeyeballs>=2.5.0",
+     "aiosignal>=1.4.0",
+     "async-timeout<6.0,>=4.0; python_version < \"3.11\"",
+     "attrs>=17.3.0",
+     "frozenlist>=1.1.1",
+     "multidict<7.0,>=4.5",
+     "propcache>=0.2.0",
+     "typing_extensions>=4.4; python_version < \"3.13\"",
+     "yarl<2.0,>=1.17.0",
+     "aiodns>=3.3.0; (sys_platform != \"android\" and sys_platform != \"ios\") and extra == \"speedups\"",
+     "Brotli>=1.2; (platform_python_implementation == \"CPython\" and sys_platform != \"android\" and sys_platform != \"ios\") and extra == \"speedups\"",
+     "brotlicffi>=1.2; platform_python_implementation != \"CPython\" and extra == \"speedups\"",
+     "backports.zstd; (platform_python_implementation == \"CPython\" and python_version < \"3.14\" and sys_platform != \"android\" and sys_platform != \"ios\") and extra == \"speedups\""
+    ],
+    "sha256": "53e7b4ce82b54a8bcc71b3b67a5cbd177ca1d7f592cbc92cd38b7349f73482db",
+    "version": "3.14.3"
+   },
+   {
+    "filename": "dbus_fast-2.45.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "dbus-fast",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [],
+    "sha256": "21821dba1bcf1a60f2045ae7913b59598451b60289a0a587ab2ae2e3b9ed62d8",
+    "version": "2.45.1"
+   },
+   {
+    "filename": "frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "name": "frozenlist",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [],
+    "sha256": "2552f44204b744fba866e573be4c1f9048d6a324dfe14475103fd51613eb1d1f",
+    "version": "1.8.0"
+   },
+   {
+    "filename": "multidict-6.7.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "multidict",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "typing-extensions>=4.1.0; python_version < \"3.11\""
+    ],
+    "sha256": "439cbebd499f92e9aa6793016a8acaa161dfa749ae86d20960189f5398a19144",
+    "version": "6.7.1"
+   },
+   {
+    "filename": "pillow-11.3.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "pillow",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "furo; extra == \"docs\"",
+     "olefile; extra == \"docs\"",
+     "sphinx>=8.2; extra == \"docs\"",
+     "sphinx-autobuild; extra == \"docs\"",
+     "sphinx-copybutton; extra == \"docs\"",
+     "sphinx-inline-tabs; extra == \"docs\"",
+     "sphinxext-opengraph; extra == \"docs\"",
+     "olefile; extra == \"fpx\"",
+     "olefile; extra == \"mic\"",
+     "pyarrow; extra == \"test-arrow\"",
+     "check-manifest; extra == \"tests\"",
+     "coverage>=7.4.2; extra == \"tests\"",
+     "defusedxml; extra == \"tests\"",
+     "markdown2; extra == \"tests\"",
+     "olefile; extra == \"tests\"",
+     "packaging; extra == \"tests\"",
+     "pyroma; extra == \"tests\"",
+     "pytest; extra == \"tests\"",
+     "pytest-cov; extra == \"tests\"",
+     "pytest-timeout; extra == \"tests\"",
+     "pytest-xdist; extra == \"tests\"",
+     "trove-classifiers>=2024.10.12; extra == \"tests\"",
+     "typing-extensions; python_version < \"3.10\" and extra == \"typing\"",
+     "defusedxml; extra == \"xmp\""
+    ],
+    "sha256": "106064daa23a745510dabce1d84f29137a37224831d88eb4ce94bb187b1d7e5f",
+    "version": "11.3.0"
+   },
+   {
+    "filename": "propcache-0.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "propcache",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [],
+    "sha256": "5aaa2b923c1944ac8febd6609cb373540a5563e7cbcb0fd770f75dace2eb817b",
+    "version": "0.5.2"
+   },
+   {
+    "filename": "yarl-1.24.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "yarl",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "idna>=2.0",
+     "multidict>=4.0",
+     "propcache>=0.2.1"
+    ],
+    "sha256": "570fec8fbd22b032733625f03f10b7ff023bc399213db15e72a7acaef28c2f4e",
+    "version": "1.24.5"
+   }
+  ],
+  "cp312": [
+   {
+    "filename": "aiohttp-3.14.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "aiohttp",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "aiohappyeyeballs>=2.5.0",
+     "aiosignal>=1.4.0",
+     "async-timeout<6.0,>=4.0; python_version < \"3.11\"",
+     "attrs>=17.3.0",
+     "frozenlist>=1.1.1",
+     "multidict<7.0,>=4.5",
+     "propcache>=0.2.0",
+     "typing_extensions>=4.4; python_version < \"3.13\"",
+     "yarl<2.0,>=1.17.0",
+     "aiodns>=3.3.0; (sys_platform != \"android\" and sys_platform != \"ios\") and extra == \"speedups\"",
+     "Brotli>=1.2; (platform_python_implementation == \"CPython\" and sys_platform != \"android\" and sys_platform != \"ios\") and extra == \"speedups\"",
+     "brotlicffi>=1.2; platform_python_implementation != \"CPython\" and extra == \"speedups\"",
+     "backports.zstd; (platform_python_implementation == \"CPython\" and python_version < \"3.14\" and sys_platform != \"android\" and sys_platform != \"ios\") and extra == \"speedups\""
+    ],
+    "sha256": "543906c127fb1d929b95076db19b83fa2d46751006ff1e23b093aa5ac4d8db42",
+    "version": "3.14.3"
+   },
+   {
+    "filename": "dbus_fast-2.45.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "dbus-fast",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [],
+    "sha256": "9877d2bfea6636969ac44dd64da7f4f5409f3f999de99c817673653c885f291d",
+    "version": "2.45.1"
+   },
+   {
+    "filename": "frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "name": "frozenlist",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [],
+    "sha256": "494a5952b1c597ba44e0e78113a7266e656b9794eec897b19ead706bd7074383",
+    "version": "1.8.0"
+   },
+   {
+    "filename": "multidict-6.7.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "multidict",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "typing-extensions>=4.1.0; python_version < \"3.11\""
+    ],
+    "sha256": "bfde23ef6ed9db7eaee6c37dcec08524cb43903c60b285b172b6c094711b3961",
+    "version": "6.7.1"
+   },
+   {
+    "filename": "pillow-11.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "pillow",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "furo; extra == \"docs\"",
+     "olefile; extra == \"docs\"",
+     "sphinx>=8.2; extra == \"docs\"",
+     "sphinx-autobuild; extra == \"docs\"",
+     "sphinx-copybutton; extra == \"docs\"",
+     "sphinx-inline-tabs; extra == \"docs\"",
+     "sphinxext-opengraph; extra == \"docs\"",
+     "olefile; extra == \"fpx\"",
+     "olefile; extra == \"mic\"",
+     "pyarrow; extra == \"test-arrow\"",
+     "check-manifest; extra == \"tests\"",
+     "coverage>=7.4.2; extra == \"tests\"",
+     "defusedxml; extra == \"tests\"",
+     "markdown2; extra == \"tests\"",
+     "olefile; extra == \"tests\"",
+     "packaging; extra == \"tests\"",
+     "pyroma; extra == \"tests\"",
+     "pytest; extra == \"tests\"",
+     "pytest-cov; extra == \"tests\"",
+     "pytest-timeout; extra == \"tests\"",
+     "pytest-xdist; extra == \"tests\"",
+     "trove-classifiers>=2024.10.12; extra == \"tests\"",
+     "typing-extensions; python_version < \"3.10\" and extra == \"typing\"",
+     "defusedxml; extra == \"xmp\""
+    ],
+    "sha256": "676b2815362456b5b3216b4fd5bd89d362100dc6f4945154ff172e206a22c024",
+    "version": "11.3.0"
+   },
+   {
+    "filename": "propcache-0.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "propcache",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [],
+    "sha256": "6f328175a2cde1f0ff2c4ed8ce968b9dcfb55f3a7153f39e2957ed994da13476",
+    "version": "0.5.2"
+   },
+   {
+    "filename": "yarl-1.24.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "yarl",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "idna>=2.0",
+     "multidict>=4.0",
+     "propcache>=0.2.1"
+    ],
+    "sha256": "f08c7513ecef5aad65687bfdf6bc601ae9fccd04a42904501f8f7141abad9eb9",
+    "version": "1.24.5"
+   }
+  ],
+  "cp313": [
+   {
+    "filename": "aiohttp-3.14.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "aiohttp",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "aiohappyeyeballs>=2.5.0",
+     "aiosignal>=1.4.0",
+     "async-timeout<6.0,>=4.0; python_version < \"3.11\"",
+     "attrs>=17.3.0",
+     "frozenlist>=1.1.1",
+     "multidict<7.0,>=4.5",
+     "propcache>=0.2.0",
+     "typing_extensions>=4.4; python_version < \"3.13\"",
+     "yarl<2.0,>=1.17.0",
+     "aiodns>=3.3.0; (sys_platform != \"android\" and sys_platform != \"ios\") and extra == \"speedups\"",
+     "Brotli>=1.2; (platform_python_implementation == \"CPython\" and sys_platform != \"android\" and sys_platform != \"ios\") and extra == \"speedups\"",
+     "brotlicffi>=1.2; platform_python_implementation != \"CPython\" and extra == \"speedups\"",
+     "backports.zstd; (platform_python_implementation == \"CPython\" and python_version < \"3.14\" and sys_platform != \"android\" and sys_platform != \"ios\") and extra == \"speedups\""
+    ],
+    "sha256": "d7d2deec16eeedf55f2c7cf75b521ea3856a5177e123844f8fd0f114ce252cb5",
+    "version": "3.14.3"
+   },
+   {
+    "filename": "dbus_fast-2.45.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "dbus-fast",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [],
+    "sha256": "16986f33c5f3af387e23a199690b90a5df61958218af5c396c6a95cc9e21ab92",
+    "version": "2.45.1"
+   },
+   {
+    "filename": "frozenlist-1.8.0-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "name": "frozenlist",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [],
+    "sha256": "fb30f9626572a76dfe4293c7194a09fb1fe93ba94c7d4f720dfae3b646b45027",
+    "version": "1.8.0"
+   },
+   {
+    "filename": "multidict-6.7.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "multidict",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "typing-extensions>=4.1.0; python_version < \"3.11\""
+    ],
+    "sha256": "9d624335fd4fa1c08a53f8b4be7676ebde19cd092b3895c421045ca87895b429",
+    "version": "6.7.1"
+   },
+   {
+    "filename": "pillow-11.3.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "pillow",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "furo; extra == \"docs\"",
+     "olefile; extra == \"docs\"",
+     "sphinx>=8.2; extra == \"docs\"",
+     "sphinx-autobuild; extra == \"docs\"",
+     "sphinx-copybutton; extra == \"docs\"",
+     "sphinx-inline-tabs; extra == \"docs\"",
+     "sphinxext-opengraph; extra == \"docs\"",
+     "olefile; extra == \"fpx\"",
+     "olefile; extra == \"mic\"",
+     "pyarrow; extra == \"test-arrow\"",
+     "check-manifest; extra == \"tests\"",
+     "coverage>=7.4.2; extra == \"tests\"",
+     "defusedxml; extra == \"tests\"",
+     "markdown2; extra == \"tests\"",
+     "olefile; extra == \"tests\"",
+     "packaging; extra == \"tests\"",
+     "pyroma; extra == \"tests\"",
+     "pytest; extra == \"tests\"",
+     "pytest-cov; extra == \"tests\"",
+     "pytest-timeout; extra == \"tests\"",
+     "pytest-xdist; extra == \"tests\"",
+     "trove-classifiers>=2024.10.12; extra == \"tests\"",
+     "typing-extensions; python_version < \"3.10\" and extra == \"typing\"",
+     "defusedxml; extra == \"xmp\""
+    ],
+    "sha256": "13f87d581e71d9189ab21fe0efb5a23e9f28552d5be6979e84001d3b8505abe8",
+    "version": "11.3.0"
+   },
+   {
+    "filename": "propcache-0.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "propcache",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [],
+    "sha256": "4db0ba63d693afd40d249bd93f842b5f144f8fcbb83de05660373bcf30517b1d",
+    "version": "0.5.2"
+   },
+   {
+    "filename": "yarl-1.24.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "yarl",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "idna>=2.0",
+     "multidict>=4.0",
+     "propcache>=0.2.1"
+    ],
+    "sha256": "d46b86567dd4e248c6c159fcbcdcce01e0a5c8a7cd2334a0fff759d0fa075b16",
+    "version": "1.24.5"
+   }
+  ],
+  "cp314": [
+   {
+    "filename": "aiohttp-3.14.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "aiohttp",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "aiohappyeyeballs>=2.5.0",
+     "aiosignal>=1.4.0",
+     "async-timeout<6.0,>=4.0; python_version < \"3.11\"",
+     "attrs>=17.3.0",
+     "frozenlist>=1.1.1",
+     "multidict<7.0,>=4.5",
+     "propcache>=0.2.0",
+     "typing_extensions>=4.4; python_version < \"3.13\"",
+     "yarl<2.0,>=1.17.0",
+     "aiodns>=3.3.0; (sys_platform != \"android\" and sys_platform != \"ios\") and extra == \"speedups\"",
+     "Brotli>=1.2; (platform_python_implementation == \"CPython\" and sys_platform != \"android\" and sys_platform != \"ios\") and extra == \"speedups\"",
+     "brotlicffi>=1.2; platform_python_implementation != \"CPython\" and extra == \"speedups\"",
+     "backports.zstd; (platform_python_implementation == \"CPython\" and python_version < \"3.14\" and sys_platform != \"android\" and sys_platform != \"ios\") and extra == \"speedups\""
+    ],
+    "sha256": "18cb43369747b2ae007bd2655fb8e63a099c2ff1d207962943636dac989b3147",
+    "version": "3.14.3"
+   },
+   {
+    "filename": "dbus_fast-2.45.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "dbus-fast",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [],
+    "sha256": "6b55083d4b3c583acd0744c984607be9e79fa3a32e069fb4a7a7d48027da347a",
+    "version": "2.45.1"
+   },
+   {
+    "filename": "frozenlist-1.8.0-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+    "name": "frozenlist",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [],
+    "sha256": "cba69cb73723c3f329622e34bdbf5ce1f80c21c290ff04256cff1cd3c2036ed2",
+    "version": "1.8.0"
+   },
+   {
+    "filename": "multidict-6.7.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "multidict",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "typing-extensions>=4.1.0; python_version < \"3.11\""
+    ],
+    "sha256": "7eee46ccb30ff48a1e35bb818cc90846c6be2b68240e42a78599166722cea709",
+    "version": "6.7.1"
+   },
+   {
+    "filename": "pillow-11.3.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "pillow",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "furo; extra == \"docs\"",
+     "olefile; extra == \"docs\"",
+     "sphinx>=8.2; extra == \"docs\"",
+     "sphinx-autobuild; extra == \"docs\"",
+     "sphinx-copybutton; extra == \"docs\"",
+     "sphinx-inline-tabs; extra == \"docs\"",
+     "sphinxext-opengraph; extra == \"docs\"",
+     "olefile; extra == \"fpx\"",
+     "olefile; extra == \"mic\"",
+     "pyarrow; extra == \"test-arrow\"",
+     "check-manifest; extra == \"tests\"",
+     "coverage>=7.4.2; extra == \"tests\"",
+     "defusedxml; extra == \"tests\"",
+     "markdown2; extra == \"tests\"",
+     "olefile; extra == \"tests\"",
+     "packaging; extra == \"tests\"",
+     "pyroma; extra == \"tests\"",
+     "pytest; extra == \"tests\"",
+     "pytest-cov; extra == \"tests\"",
+     "pytest-timeout; extra == \"tests\"",
+     "pytest-xdist; extra == \"tests\"",
+     "trove-classifiers>=2024.10.12; extra == \"tests\"",
+     "typing-extensions; python_version < \"3.10\" and extra == \"typing\"",
+     "defusedxml; extra == \"xmp\""
+    ],
+    "sha256": "93efb0b4de7e340d99057415c749175e24c8864302369e05914682ba642e5d77",
+    "version": "11.3.0"
+   },
+   {
+    "filename": "propcache-0.5.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "propcache",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [],
+    "sha256": "e00820e192c8dbebcafb383ebbf99030895f09905e7a0eb2e0340a0bcc2bc825",
+    "version": "0.5.2"
+   },
+   {
+    "filename": "yarl-1.24.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "name": "yarl",
+    "origin": "jsaux-V1.3",
+    "pypi_verified": true,
+    "requires": [
+     "idna>=2.0",
+     "multidict>=4.0",
+     "propcache>=0.2.1"
+    ],
+    "sha256": "66410eb6345d467151934b49bfa70fb32f5b35a6140baa40ad97d6436abea2e9",
+    "version": "1.24.5"
+   }
+  ]
+ },
+ "pure": [
+  {
+   "dist_info": "aiohappyeyeballs-2.7.1.dist-info",
+   "name": "aiohappyeyeballs",
+   "origin": "jsaux-V1.3 py_modules",
+   "requires": [],
+   "top_level": [
+    "aiohappyeyeballs"
+   ],
+   "tree_sha256": "530fe5c5fc9649bdd9d05c412f94bbd71af71ef474b5c13a90d35992fcc98853",
+   "version": "2.7.1"
+  },
+  {
+   "dist_info": "aiosignal-1.4.0.dist-info",
+   "name": "aiosignal",
+   "origin": "jsaux-V1.3 py_modules",
+   "requires": [
+    "frozenlist>=1.1.0",
+    "typing-extensions>=4.2; python_version < \"3.13\""
+   ],
+   "top_level": [
+    "aiosignal"
+   ],
+   "tree_sha256": "4a79c6c83a97895f1e991b35a890694c2e20f5b4668e6d49ad02d0547fb39d45",
+   "version": "1.4.0"
+  },
+  {
+   "dist_info": "anyio-4.8.0.dist-info",
+   "name": "anyio",
+   "origin": "jsaux-V1.3 py_modules",
+   "requires": [
+    "exceptiongroup>=1.0.2; python_version < \"3.11\"",
+    "idna>=2.8",
+    "sniffio>=1.1",
+    "typing_extensions>=4.5; python_version < \"3.13\"",
+    "trio>=0.26.1; extra == \"trio\"",
+    "anyio[trio]; extra == \"test\"",
+    "coverage[toml]>=7; extra == \"test\"",
+    "exceptiongroup>=1.2.0; extra == \"test\"",
+    "hypothesis>=4.0; extra == \"test\"",
+    "psutil>=5.9; extra == \"test\"",
+    "pytest>=7.0; extra == \"test\"",
+    "trustme; extra == \"test\"",
+    "truststore>=0.9.1; python_version >= \"3.10\" and extra == \"test\"",
+    "uvloop>=0.21; (platform_python_implementation == \"CPython\" and platform_system != \"Windows\" and python_version < \"3.14\") and extra == \"test\"",
+    "packaging; extra == \"doc\"",
+    "Sphinx~=7.4; extra == \"doc\"",
+    "sphinx_rtd_theme; extra == \"doc\"",
+    "sphinx-autodoc-typehints>=1.2.0; extra == \"doc\""
+   ],
+   "top_level": [
+    "anyio"
+   ],
+   "tree_sha256": "a094915eba3aec920f672f9ea742e8cf3c5bdf839b08863f0f2ff96dfbc417be",
+   "version": "4.8.0"
+  },
+  {
+   "dist_info": "attrs-26.1.0.dist-info",
+   "name": "attrs",
+   "origin": "jsaux-V1.3 py_modules",
+   "requires": [],
+   "top_level": [
+    "attr",
+    "attrs"
+   ],
+   "tree_sha256": "af053d458706936f53dad40faba9de3a3a670dccd1f3f38314e09ee17c0c82aa",
+   "version": "26.1.0"
+  },
+  {
+   "dist_info": "bleak-0.22.3.dist-info",
+   "name": "bleak",
+   "origin": "jsaux-V1.3 py_modules",
+   "requires": [
+    "async-timeout (>=3.0.0,<5) ; python_version < \"3.11\"",
+    "bleak-winrt (>=1.2.0,<2.0.0) ; platform_system == \"Windows\" and python_version < \"3.12\"",
+    "dbus-fast (>=1.83.0,<3) ; platform_system == \"Linux\"",
+    "pyobjc-core (>=10.3,<11.0) ; platform_system == \"Darwin\"",
+    "pyobjc-framework-CoreBluetooth (>=10.3,<11.0) ; platform_system == \"Darwin\"",
+    "pyobjc-framework-libdispatch (>=10.3,<11.0) ; platform_system == \"Darwin\"",
+    "typing-extensions (>=4.7.0) ; python_version < \"3.12\"",
+    "winrt-Windows.Devices.Bluetooth (>=2,<3) ; platform_system == \"Windows\" and python_version >= \"3.12\"",
+    "winrt-Windows.Devices.Bluetooth.Advertisement (>=2,<3) ; platform_system == \"Windows\" and python_version >= \"3.12\"",
+    "winrt-Windows.Devices.Bluetooth.GenericAttributeProfile (>=2,<3) ; platform_system == \"Windows\" and python_version >= \"3.12\"",
+    "winrt-Windows.Devices.Enumeration (>=2,<3) ; platform_system == \"Windows\" and python_version >= \"3.12\"",
+    "winrt-Windows.Foundation (>=2,<3) ; platform_system == \"Windows\" and python_version >= \"3.12\"",
+    "winrt-Windows.Foundation.Collections (>=2,<3) ; platform_system == \"Windows\" and python_version >= \"3.12\"",
+    "winrt-Windows.Storage.Streams (>=2,<3) ; platform_system == \"Windows\" and python_version >= \"3.12\"",
+    "winrt-runtime (>=2,<3) ; platform_system == \"Windows\" and python_version >= \"3.12\""
+   ],
+   "top_level": [
+    "bleak"
+   ],
+   "tree_sha256": "351619746ee55be53767f3a413a9cafb3060c87254687ec312fb4689bf76dd62",
+   "version": "0.22.3"
+  },
+  {
+   "dist_info": "certifi-2025.1.31.dist-info",
+   "name": "certifi",
+   "origin": "jsaux-V1.3 py_modules",
+   "requires": [],
+   "top_level": [
+    "certifi"
+   ],
+   "tree_sha256": "d4f2cda264f688f33fa1efc41e31262a51cc0af0d2e2700a3ca823acc9e43a8d",
+   "version": "2025.1.31"
+  },
+  {
+   "dist_info": "h11-0.16.0.dist-info",
+   "name": "h11",
+   "origin": "pypi h11-0.16.0-py3-none-any.whl sha256=63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86 (bundled 0.14.0 violates httpcore 1.0.9 'h11>=0.16')",
+   "requires": [],
+   "top_level": [
+    "h11"
+   ],
+   "tree_sha256": "15e88d0e0ac141a49a3c375ed574d669084fb7c4c9466f7db4d17614a00d289a",
+   "version": "0.16.0"
+  },
+  {
+   "dist_info": "httpcore-1.0.9.dist-info",
+   "name": "httpcore",
+   "origin": "jsaux-V1.3 py_modules",
+   "requires": [
+    "certifi",
+    "h11>=0.16",
+    "anyio<5.0,>=4.0; extra == 'asyncio'",
+    "h2<5,>=3; extra == 'http2'",
+    "socksio==1.*; extra == 'socks'",
+    "trio<1.0,>=0.22.0; extra == 'trio'"
+   ],
+   "top_level": [
+    "httpcore"
+   ],
+   "tree_sha256": "f7cd0abf9ae09a09c08913fafe36b1c520bdc71c4f9ba2574b67d42202b77fec",
+   "version": "1.0.9"
+  },
+  {
+   "dist_info": "httpx-0.28.1.dist-info",
+   "name": "httpx",
+   "origin": "jsaux-V1.3 py_modules",
+   "requires": [
+    "anyio",
+    "certifi",
+    "httpcore==1.*",
+    "idna",
+    "brotli; (platform_python_implementation == 'CPython') and extra == 'brotli'",
+    "brotlicffi; (platform_python_implementation != 'CPython') and extra == 'brotli'",
+    "click==8.*; extra == 'cli'",
+    "pygments==2.*; extra == 'cli'",
+    "rich<14,>=10; extra == 'cli'",
+    "h2<5,>=3; extra == 'http2'",
+    "socksio==1.*; extra == 'socks'",
+    "zstandard>=0.18.0; extra == 'zstd'"
+   ],
+   "top_level": [
+    "httpx"
+   ],
+   "tree_sha256": "3eccddeee0c3254bd8009a475ee3adf14cac87f33ed3487aa977fff7524e76c6",
+   "version": "0.28.1"
+  },
+  {
+   "dist_info": "idna-3.10.dist-info",
+   "name": "idna",
+   "origin": "jsaux-V1.3 py_modules",
+   "requires": [
+    "ruff >= 0.6.2 ; extra == \"all\"",
+    "mypy >= 1.11.2 ; extra == \"all\"",
+    "pytest >= 8.3.2 ; extra == \"all\"",
+    "flake8 >= 7.1.1 ; extra == \"all\""
+   ],
+   "top_level": [
+    "idna"
+   ],
+   "tree_sha256": "df4e5cc4009ec7c1b91db733ebeb8df51d467a6da377c3b7adcfaa2c345ba359",
+   "version": "3.10"
+  },
+  {
+   "dist_info": "sniffio-1.3.1.dist-info",
+   "name": "sniffio",
+   "origin": "jsaux-V1.3 py_modules",
+   "requires": [],
+   "top_level": [
+    "sniffio"
+   ],
+   "tree_sha256": "04eb9effb5773e92cc7ba0c7d3635c2cb0615b63da107c4e10343aa031474a6c",
+   "version": "1.3.1"
+  },
+  {
+   "dist_info": "typing_extensions-4.16.0.dist-info",
+   "name": "typing-extensions",
+   "origin": "jsaux-V1.3 py_modules",
+   "requires": [],
+   "top_level": [
+    "__pycache__",
+    "typing_extensions.py"
+   ],
+   "tree_sha256": "8f1d6a83a11117aeaed28fdc48a2d831545dae861904cc4614c9364f2763817b",
+   "version": "4.16.0"
+  }
+ ],
+ "pure_capable": [
+  "aiohttp",
+  "dbus-fast",
+  "frozenlist",
+  "multidict",
+  "propcache",
+  "yarl"
+ ],
+ "schema": 1,
+ "upstream_version": "V1.3"
+}

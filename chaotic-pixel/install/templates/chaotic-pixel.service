@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Chaotic Screen Manager, created by ChaoticSPARTAN1.
+# Additional terms (GPL-3.0 section 7, author credit): see NOTICE.md in the project root.
+[Unit]
+Description=Chaotic Pixel daemon (JSAUX PIXEL LED matrix)
+Documentation=file://@APP_CURRENT@/README.md
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=@LAUNCHER@ daemon
+WatchdogSec=90
+TimeoutStopSec=8
+Restart=always
+RestartSec=2
+RestartSteps=6
+RestartMaxDelaySec=120
+Environment=PYTHONUNBUFFERED=1
+MemoryHigh=160M
+MemoryMax=256M
+OOMPolicy=continue
+Nice=5
+
+[Install]
+WantedBy=default.target

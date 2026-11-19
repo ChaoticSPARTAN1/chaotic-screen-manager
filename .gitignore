@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+# Personal photos never belong in this repository (albums live in ~/Pictures/Chaotic Albums)
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[hH][eE][iI][cC]
+*.[hH][eE][iI][fF]
+*.[dD][nN][gG]
+*.[wW][eE][bB][pP]
+album.json
+Chaotic Albums/
+# JSAUX E-Ink files are imported at setup from the user's own zip and are not ours to publish.
+# (The maintainer copy tracks the files already in git; add new ones with `git add -f`.)
+chaotic-eink/upstream/*
+!chaotic-eink/upstream/README.md
+!chaotic-eink/upstream/UPSTREAM.json
+# album thumbnails and other per-album working files
+.chaotic/

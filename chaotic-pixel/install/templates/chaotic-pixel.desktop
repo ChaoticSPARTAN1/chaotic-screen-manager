@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Chaotic Screen Manager, created by ChaoticSPARTAN1.
+# Additional terms (GPL-3.0 section 7, author credit): see NOTICE.md in the project root.
+[Desktop Entry]
+Type=Application
+Name=Chaotic Pixel
+GenericName=LED faceplate control
+Comment=Control the JSAUX PIXEL LED faceplate without Decky
+Exec=@HOME@/.local/bin/chaotic-pixel-app
+Icon=chaotic-pixel
+Terminal=false
+Categories=Utility;Settings;HardwareSettings;
+Keywords=JSAUX;PIXEL;LED;faceplate;matrix;
+StartupNotify=true

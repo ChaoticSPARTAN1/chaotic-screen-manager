@@ -1,0 +1,313 @@
+{
+"info": {
+"name": "dbus-fast",
+"version": "5.2.0"
+},
+"releases": {
+"2.45.1": [
+{
+"filename": "dbus_fast-2.45.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/ba/32/1f453f8dc100208f4d6b2b1821662fe52be38d45ad8b5e85dcd83a971849/dbus_fast-2.45.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "b45d713d2176b37db9fed3754ec59b816ba31f07560f10e516b0c1b9b6e2cc9e"
+},
+"requires_python": ">=3.9",
+"yanked": false
+},
+{
+"filename": "dbus_fast-2.45.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/11/0e/4498a7c729a7245094fe11373ed021878998e6c6155139a835f45567924a/dbus_fast-2.45.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "21821dba1bcf1a60f2045ae7913b59598451b60289a0a587ab2ae2e3b9ed62d8"
+},
+"requires_python": ">=3.9",
+"yanked": false
+},
+{
+"filename": "dbus_fast-2.45.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/a0/a2/0ada312998d0908d9a2e3d7fe4644d87ac85d8c72a02e298380813f2b2f3/dbus_fast-2.45.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "9877d2bfea6636969ac44dd64da7f4f5409f3f999de99c817673653c885f291d"
+},
+"requires_python": ">=3.9",
+"yanked": false
+},
+{
+"filename": "dbus_fast-2.45.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/2a/84/f2f549ef6eae446a89d0d22114b2497b2cc6890cabd7529c168a92020b97/dbus_fast-2.45.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "16986f33c5f3af387e23a199690b90a5df61958218af5c396c6a95cc9e21ab92"
+},
+"requires_python": ">=3.9",
+"yanked": false
+},
+{
+"filename": "dbus_fast-2.45.1-cp313-cp313-manylinux_2_36_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/fe/85/978e1805e4a75d666d962844a2c69055ddf1fe9fd58a76d0be11ca85f833/dbus_fast-2.45.1-cp313-cp313-manylinux_2_36_x86_64.whl",
+"digests": {
+"sha256": "8c171a9ff6c3b4e3f5a18663409c5f3c4e554536cc34a8e5bcaf183ace6add36"
+},
+"requires_python": ">=3.9",
+"yanked": false
+},
+{
+"filename": "dbus_fast-2.45.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/b2/75/78725232d9de39aa73b65d3694edbb4e5f8017b300a0885b8ab52908e64e/dbus_fast-2.45.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "6b55083d4b3c583acd0744c984607be9e79fa3a32e069fb4a7a7d48027da347a"
+},
+"requires_python": ">=3.9",
+"yanked": false
+},
+{
+"filename": "dbus_fast-2.45.1-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/7e/57/8e7e0d0285f7039573ed88bcfc0819e900afb40a5f70b561d7ed844a6a48/dbus_fast-2.45.1-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "e6b0dcefdeb20650274bd2d1351f4bf9c43105ebfb4de8dc7257e00ebbe784a1"
+},
+"requires_python": ">=3.9",
+"yanked": false
+},
+{
+"filename": "dbus_fast-2.45.1-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/85/b4/1a509e1171f51202e68f19ee35367716fba4834cd0b82871ac5c8687f6aa/dbus_fast-2.45.1-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "d1acf09d714378f3618f88122ce5da0982f4d23e4acf5c1b277a90e9b920a036"
+},
+"requires_python": ">=3.9",
+"yanked": false
+}
+],
+"2.46.4": [
+{
+"filename": "dbus_fast-2.46.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/25/15/e30c5c1e74211afbad3bc3160fa73038a4be59a7859b211cffa221346b8f/dbus_fast-2.46.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "68236d5cb123db3116a83c73bb085a9afeba5a3fe0e77891473642ceda90c2a5"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-2.46.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/dc/83/011f0f7854cfeea7252c6d42c9e6452d21ec15d400547b51b548e358bf64/dbus_fast-2.46.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "e4ed44270795b6e15cbe7fa2022705ed0c7d8053d92eb7d556300e1b734536d8"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-2.46.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/24/75/e84832f8fea66ed8afbd45e3b7c7718681f37467638ae8bfbc5dff7bac23/dbus_fast-2.46.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "c271b0cdfe03bf8cd815ad3f35ca47a8772e749ce0081fa5bdb9c22e121f1c10"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-2.46.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/22/8b/6b0bdc2f4c9d585c1deda337b8f5111cfe41425b13a0ffb61152edd58fbc/dbus_fast-2.46.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "0cc59b9d6ee59ab58d8cdc58f19a4e5ad6451392d215933eedd4482925e8ecf1"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-2.46.4-cp313-cp313-manylinux_2_36_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/5f/1a/79376b6f8a297dcc51dfbb0ef9d20fe89a95be67c2b3bc33e7b99ef4818d/dbus_fast-2.46.4-cp313-cp313-manylinux_2_36_x86_64.whl",
+"digests": {
+"sha256": "c06e257db95f032eb27a1c6441036726cb5d0b966343a19d1e7a060d5aefbaad"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-2.46.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/c7/64/78adf7f0c4539a9db85d145a87c6895294ad094c94e9062404f9883d98de/dbus_fast-2.46.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "018c7d878857599e3478c56575aa2ed9ff52eb7a88c5118685db8e033b3916e9"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-2.46.4-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/8a/29/59d318053734a8ec33e169687005e3c296b866d5be5bc678cb49e296b941/dbus_fast-2.46.4-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "bb209ac6aa69715383b84e720119173f5b4450cf47214a38aea4007c9461c1e9"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-2.46.4-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/28/26/9130a45083a57b53a177a8b0c3dbebc468a55c0740e19678cd7685113e70/dbus_fast-2.46.4-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "f97cedb248644ee63334ddbbb0bec25b60e2f88117c7fcbdc2f103fb8c536084"
+},
+"requires_python": ">=3.10",
+"yanked": false
+}
+],
+"5.0.26": [
+{
+"filename": "dbus_fast-5.0.26-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/f5/ea/174204823c8f7067282f20eed028ccfda4ce892897dad766cecaf8166c86/dbus_fast-5.0.26-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "2ed8cd03d81d05cc83d778ba19b1c9a4e786da0a227473802ab1dcc033d7d30b"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.0.26-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/32/29/667ff23e9660006feb7ff2add174ee4ace28f6df5387baadcbc7f230dc48/dbus_fast-5.0.26-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "cedd4c2a1a2baccfa9c123fdb01874d700efcf223dabc492fb58ffaee86aae63"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.0.26-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/a4/63/c62f71f1864be7009b3f1695c2f648e156eb3543b5b2e035183640dc2746/dbus_fast-5.0.26-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "706c7a6edb6a3fa6fc4c1b7f2c2f31c4ee9b8440dc2fce54d1608fab9e862ec9"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.0.26-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/ec/53/8bd00b9491cc302ba064137a2f55e3d1d876235aad789d4804931784a8b8/dbus_fast-5.0.26-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "eda981aa65f8ce2b1226b39de3086d0800604e8b070e12804310ba7ab2c3e856"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.0.26-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/8e/62/b4c9ee8e6f5382bbeb9aa18727fd2e94d8ba7bce01b18b2c270f4585b8ca/dbus_fast-5.0.26-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "220e16431ba8866a0384edef8986f2b5210d4072c1b6c872b8e09883d13e0994"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.0.26-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/11/4e/b976d95bdda1d3f63e911403cb7de09c65880d83a55d82f33e0aee7749d6/dbus_fast-5.0.26-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "21c5fec03e7722ee927e46b9632f35a55dc36370cddd824babe50a6001ce0807"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.0.26-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/5d/2d/b36805dcadb70df462996c4c300886023b67341b640ae59775671ee1a2c7/dbus_fast-5.0.26-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "88e2583c8acf7e3f5588bf27dec5d78c48dbf77facb980766142a6e4ec38167d"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.0.26-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/4c/52/316c517906fd9e1db0604e70e2e0b2f2a0988b371c6611718a8054c9f5e9/dbus_fast-5.0.26-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "e838a006e36d1160808f5dd463ad096a4f7f78ca2a54cf3bd97a31ad41c7cff7"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.0.26-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/e5/52/8a4a1e1853d2848fbffc502ded52123a17b4a744ad63121e2b054599ef78/dbus_fast-5.0.26-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "5037f817596d4aa1abb9b913a789b21c524257a4a77250879632902c6de8d9a8"
+},
+"requires_python": ">=3.10",
+"yanked": false
+}
+],
+"5.2.0": [
+{
+"filename": "dbus_fast-5.2.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/e1/8c/3c5c5eb0a09d765d016122a0af1bff21b882ab2b870bca03ddcd3d351a9f/dbus_fast-5.2.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "4944cb6cf92af103b4127e3935f138a8852b8268444ed8bf7975c507cad45c8a"
+},
+"requires_python": ">=3.11",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/ac/d8/528ce993791bc06fb5bc8b8abef87f49240945302e858a1d6894073e7c54/dbus_fast-5.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "236327794a5957238e83c363809903b6a47d1f4fecd64831a29fd09458d90f0e"
+},
+"requires_python": ">=3.11",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.2.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/7c/8d/8faf59c288feabba6545998de9c7748c8f995ec953a7b6a07e2c7f84cba4/dbus_fast-5.2.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "da7835ccc6e8cb2b54516558097156da6dbf6636c27033b427135bad693317fb"
+},
+"requires_python": ">=3.11",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.2.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/3b/a7/ec412544064624f12681113debf1a991293e9632bd0125a03a8e652d00e8/dbus_fast-5.2.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "7c66b094e96c221b877ccd6627bc3b9d808ac8317a8f6adc1cb2a0223e7d64e2"
+},
+"requires_python": ">=3.11",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.2.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/76/27/ee9b144dd0960960c39300aee480df9da7597fd9158e10992c6f8198c67a/dbus_fast-5.2.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "fc5845602cd734e01bcee84fc2ff08642987d95d42edb434d048103905d3173f"
+},
+"requires_python": ">=3.11",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.2.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/0b/f3/a8fbdc8b5fa801b4f08b73abfdd62372a37badbc63e36380578c4882a82e/dbus_fast-5.2.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "dbe4982d86e93fe285c695c0808601e7187f01501df77c2342d4132c11bcac17"
+},
+"requires_python": ">=3.11",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.2.0-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/14/42/05c3bd682615dd6407edcca284604e83999f9967540a1376f7c51a40ef19/dbus_fast-5.2.0-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "f22ac2df864dd0532f3d797f21118341e7520d6b36ac68a327eac6291624fb2b"
+},
+"requires_python": ">=3.11",
+"yanked": false
+},
+{
+"filename": "dbus_fast-5.2.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/88/4a/59ef3cc7205a74bcd46b8a2ac0fd8d9ae63d227c45c182aec57af3a74cc2/dbus_fast-5.2.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "1ef8b5882fb74dcc6eeebb9502fbd247e276309bc0d659097e8793ba193d0af4"
+},
+"requires_python": ">=3.11",
+"yanked": false
+}
+]
+}
+}

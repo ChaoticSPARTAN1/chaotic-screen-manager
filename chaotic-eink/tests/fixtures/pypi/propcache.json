@@ -1,0 +1,248 @@
+{
+"info": {
+"name": "propcache",
+"version": "0.5.4"
+},
+"releases": {
+"0.5.2": [
+{
+"filename": "propcache-0.5.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/39/6e/899fed76dc1942b8a64193a4f059d7f1a2c7ef65085e8a9366ed8ec0d199/propcache-0.5.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "b96db7141a592cbc968daf1feea83a118e6ab378af4abbc72b248c895414c22d"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/27/1b/16ab7f2cf2041da2f60d156ba64c2484eadf9168075b4ff43c3ef60045af/propcache-0.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "5aaa2b923c1944ac8febd6609cb373540a5563e7cbcb0fd770f75dace2eb817b"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/14/15/5574111ae50dd6e879456888c0eadd4c5a869959775854e18e18a6b345f3/propcache-0.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "6f328175a2cde1f0ff2c4ed8ce968b9dcfb55f3a7153f39e2957ed994da13476"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/8b/c6/979176efdaa3d239e36d503d5af63a0a773b36662ed8f52e5b6a6d9fd40e/propcache-0.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "4db0ba63d693afd40d249bd93f842b5f144f8fcbb83de05660373bcf30517b1d"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.2-cp313-cp313t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/83/e4/5c7462e50625f051f37fb38b8224f7639f667184bbd34424ec83819bb1b7/propcache-0.5.2-cp313-cp313t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "f7467da8a9822bf1a55336f877340c5bcbd3c482afc43a99771169f74a26dedc"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/2b/76/7f1bfd6afff4c5e38e36a3c6d68eb5f4b7311ea80baf693db78d95b603c4/propcache-0.5.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "e00820e192c8dbebcafb383ebbf99030895f09905e7a0eb2e0340a0bcc2bc825"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.2-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/47/f7/9f8122e3132e8e354ac41975ef8f1099be7d5a16bc7ae562734e993665c0/propcache-0.5.2-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "cd645f03898405cabe694fb8bc35241e3a9c332ec85627584fe3de201452b335"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.2-py3-none-any.whl",
+"url": "https://files.pythonhosted.org/packages/3a/ed/1cdcab6ba3d6ab7feca11fc14f0eeea80755bb53ef4e892079f31b10a25f/propcache-0.5.2-py3-none-any.whl",
+"digests": {
+"sha256": "be1ddfcbb376e3de5d2e2db1d58d6d67463e6b4f9f040c000de8e300295465fe"
+},
+"requires_python": ">=3.10",
+"yanked": false
+}
+],
+"0.5.3": [
+{
+"filename": "propcache-0.5.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/a9/74/c94d53224f485d4caffc76b0c4d72cf536e8c3ae54ff05fd981870fca20b/propcache-0.5.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "e61294a7d9b07a79b3c670dbceaa4aca37542e68cdf9411e04ed81cabb2f62a5"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/b9/9a/8e712d5f024cdad823fac81590781e39004cdf6479204480cba5195ba7ca/propcache-0.5.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "35de8d67f6b6a3830f845ee7cd3ae47189d7dd66088aff9dfd1fe50f5bda5a60"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/4e/a7/51527af80ea187202dfc2f54346e057f931629da45d4f236923a05312635/propcache-0.5.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "27a36f13d838accaa887f9e54af4866ae344a51eb59b99dbd6cfeee701fc98ff"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/d9/ad/16ed91ddab4277e7a86c48e074f533749d2abc52ff336668fd6693c9279d/propcache-0.5.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "f18065f005006f20fde9c08d21b375d52908b72c493e9b2531dd25da89a8ef50"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/7e/af/40b08134064a871f721f673c8e24ce1d59c11e0fab5b045b1d4b92df96ab/propcache-0.5.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "bfa60b1dbd3c7881730407df60d2be83058ed145701b5c51ff113b7a3ced2224"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.3-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/b9/39/239f925d40a9d6de08a7351c29ff9b46d189682474c6d4986bd6cdb94035/propcache-0.5.3-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "104e8d289159297822541566d60769b81af3bfac971509a91c8b94cb2554d7dc"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.3-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/03/ec/71a33806375a6a4135aaed95f3a324319c1ff7a6939f456db3cb68443467/propcache-0.5.3-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "50750f402638c9770e33e7e9ff8aa1d5115de8ea07ec29898c85abfa47b0f442"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.3-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/11/87/82790257e9b79d4d01991a9a78978f108f01942dbc86fad6daa4b8538421/propcache-0.5.3-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "67af78cf66472e82c8beb672930f6279d08c0007ba4cb675a70cee5cff1fac88"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.3-py3-none-any.whl",
+"url": "https://files.pythonhosted.org/packages/5b/08/54e69cf685c73a2cac290a9684d9a148dc8cd22dffaa838dd969cba10e3a/propcache-0.5.3-py3-none-any.whl",
+"digests": {
+"sha256": "abcef8e75a2c324dabd46c842c17cb005ae968596a567e43dfd6ee074f9f907b"
+},
+"requires_python": ">=3.10",
+"yanked": false
+}
+],
+"0.5.4": [
+{
+"filename": "propcache-0.5.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/f0/51/5adee15e12a7e314cece4543fbf295b0fe1b504dc78b32dff4c8eb1e29b0/propcache-0.5.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "f574e460d1c8a08384a016fdb09ccf3543433263ed6b2f97104f979e64ea57c2"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/c7/06/519a5ebb48b6f94beb48396e55c905f12246a25c3a3608a7ec7bceabf50e/propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "6e9368e87a3efc285e559131092c5db643eb8e56de4ee42064d5baec22ef2bb5"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/85/9f/83a07b6ec0e043c050cfdd35fb0cf1b7897b91d554d6eea293740309afe7/propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "2814ecd8e818f487bee4b0f921bc4d1c176cc5fc71ac0f072d0fa67eda4ac14b"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/ed/74/08e6c1faf26ee2732023a3828787ba535557122774f4a386b1f715cbd8e0/propcache-0.5.4-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "f85915e00dcb1cd9f2f890ead064ed40a27df06f0db65be427b29482ae357572"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/96/d3/e97cd6f5de2176bd90ed4076c7a9b5e09d0f0b9687d00a576507988bb62c/propcache-0.5.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "cc07876cfb079b6f6f36d21ce75784ad6c2c6b563eeac0ed26c2fa2669b85df9"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.4-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/fc/57/527910c455b5ec62f6871bef45d4f79fea16cb8c966ba0d4a07f0339ddc4/propcache-0.5.4-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "a219f0ac59817a9114dd2aa57c13180f993e819ba658c7ddab4b66ed1ee0d370"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.4-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/ce/4e/58b9b1460afc97a4c0b17ee89af701c4011d4d7f46470eba3aaff76a8069/propcache-0.5.4-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "23278f808cd81d5ada7184a76606b925fb3389c60e1077b2cd7da7b1fcf0553c"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.4-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"url": "https://files.pythonhosted.org/packages/27/0d/c5090f9e6f67cbc30a2b744c7bb0f8006dcba5ec1b0d82f866ae1cc7c5c4/propcache-0.5.4-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+"digests": {
+"sha256": "03969626faf0783a592dfa17e28eac06018bd0b44dafae6943d53b92421a7f72"
+},
+"requires_python": ">=3.10",
+"yanked": false
+},
+{
+"filename": "propcache-0.5.4-py3-none-any.whl",
+"url": "https://files.pythonhosted.org/packages/f5/cd/785c64ed382f3f04201870267b02783f63b4678c2acfddc177a3ebcc2727/propcache-0.5.4-py3-none-any.whl",
+"digests": {
+"sha256": "62c60aec739ed00124573cce1178138fd690c7676352d67a37328c1cf51d7468"
+},
+"requires_python": ">=3.10",
+"yanked": false
+}
+]
+}
+}

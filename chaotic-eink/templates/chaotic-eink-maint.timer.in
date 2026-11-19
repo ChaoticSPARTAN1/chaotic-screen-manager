@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Chaotic Screen Manager, created by ChaoticSPARTAN1.
+# Additional terms (GPL-3.0 section 7, author credit): see NOTICE.md in the project root.
+[Unit]
+Description=Weekly Chaotic E-Ink maintenance
+
+[Timer]
+OnCalendar=weekly
+Persistent=true
+RandomizedDelaySec=6h
+
+[Install]
+WantedBy=timers.target

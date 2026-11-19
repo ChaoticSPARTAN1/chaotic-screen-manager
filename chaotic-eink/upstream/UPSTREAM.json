@@ -1,0 +1,56 @@
+{
+ "copied_at": "20261114T220124Z",
+ "deviations": {
+  "h11": "bundled 0.14.0 violates httpcore 1.0.9 'h11>=0.16' -> 0.16.0"
+ },
+ "excluded": {
+  "dist/": "Decky frontend (inlines LGPL @decky/api); Chaotic has no Decky UI",
+  "installer and uninstaller scripts, systemd/, udev/": "Chaotic ships its own units; no root",
+  "py_modules/<native packages>": "per-ABI natives come from runtime_wheels -> vendor/wheelhouse",
+  "py_modules/bin/": "console-script stubs with foreign shebangs",
+  "py_modules/xml/": "old copy of the stdlib xml package that main.py splices in front of the real one when present; shadowing the stdlib breaks on Python bumps",
+  "python_compatibility.sh": "replaced by chaotic_eink.runtime"
+ },
+ "files": {
+  "agent_codex.py": "dd945b5f396c6cf84915cf5ff48685c70515671e23ff237733f45d6515d3d45d",
+  "agent_status.py": "00dab782c35861e3118055c7a64ca799a99be32fb0223869eb91aa55adfbbc13",
+  "assets/jsaux-eink.png": "559a02363dbbbf0ef84e91b6d66fcec129a02acd8104362aa1cbcd68a85b98ad",
+  "assets/jsaux-eink.svg": "e7ce0e6f6ffbc04980789ed6076011aa3cf519b8e84f95c25e068d1f5284a3fd",
+  "assets/location-labels-LICENSE.txt": "220ba0e1c43b99530d2d5bdb892a99dca0989414f51ab695ecd90163eaa1ec3b",
+  "assets/location-labels.json.gz": "693aa08c782f9c344e427002dca0e28e1e44db2fa6d62f6d37d020cecb2f2775",
+  "assets/weather-cities-LICENSE.txt": "83ee4c24a17091eefdf676a890baff98d8088b64f7aa7b454847f77606b3fd2a",
+  "assets/weather-cities.json.gz": "118e02a5adcb6fb3efaee5e42dc8b0d125be8c0ab93a239375bf77374399b4d6",
+  "ble_lease.py": "548de6c00a22c94b0427b2e692f9229902d279e08fa3fbe74249f9309733149f",
+  "daemon_client.py": "cbf3ade58cbc726f8660ac429d451c0c5747c3715bcd7b8e076b1a688cee7831",
+  "desktop_app.py": "26ed7720f749eb6ec39ce86b7fc7f7c60a9d58d3a12baf504b156ef21a0cd9e1",
+  "desktop_controller.py": "5578a0b417b3bc608826972bbb484fdf63ed74163a015ca4e95e1570143970a0",
+  "desktop_i18n.py": "383e58aaaacd82485d800c15741ff231c3c87700c89ce10493962a74d5efe87b",
+  "desktop_preferences.py": "8923d6c4d528cb674783993f55f5b8d2e8696aa410a778c54fcba3e7bd7475ec",
+  "display_preferences.py": "4c2cac67bd898ce6e3c6905c87494df99bbff5ac6fc7698d267a52ff771a4da3",
+  "eink_daemon.py": "7bb96d06b90e6a88af138cee2004cd05a767c053e2a31033a7cf23d239334867",
+  "eink_display.py": "2208b1390117054b98faf9729901f1366e5e4bf431bd548f287a4b454a89b462",
+  "main.py": "b7e7321d2324ce8a3f6b99886ca7b87171b34dd24d8c702452e1e9987ad18817",
+  "package.json": "5503edeff3d552890947d4db066bad6cdcdc0e147509649a12b1a646060baeb7",
+  "plugin.json": "4964f797db80c863ad28a46a22d30c01cb0a331afbe39950d15309d2aa98da1c",
+  "preview/calendar_full_preview.png": "6513cfeb5021cd9e48a62a80af61d94c1a6a0783490b582ebe89fb9f1c221995",
+  "preview/calendar_small_preview.png": "5124fe7cb4d08db7b57ea5ee1f7f23baa95493a483e52941b42c62e5480375e3",
+  "preview/game_progress_full_preview.png": "e8288534754e718a2a19ad61f4b1a295af1b8e0b7da95b910e2b2e90c7b2da9e",
+  "preview/game_progress_small_preview.png": "82503c59a57d812d3a3051d54c8c4dfd045ecd8eabcf1434127ad0aee05ae11f",
+  "preview/status_bar_full_preview.png": "d3b517b57b782c73945ea3d46799341269c68ba71c6518cdc12f81852beb73e1",
+  "render_subprocess.py": "302fd25b0acad4933913b9b50fc11327799ed351cf4d2585862ea8fc0dac2cc3",
+  "runtime_wheel_extract.py": "9dc810ea7ff2bd6cb2df7334e7cc5d084de95b014aef015cae3cd09e71cf6585",
+  "ui_languages.py": "ecd86d234a7fa6f7114539108552e94c2cbc26c07ed8f02529ce6f6f45e89d32",
+  "weather_locations.py": "ede135cb7d2028939c9becf76dc62f01c867b23d315d19c4866c1dfdfd9e2c16"
+ },
+ "license_flags": {
+  "agent_codex.py": "not in the public MIT tree (cloud Codex/ChatGPT usage client)",
+  "eink_daemon.py": "/v1/agent/events + agent_token code is not in the public MIT tree"
+ },
+ "local_additions": [
+  "assets/chaotic-eink.png"
+ ],
+ "public_repo_head": "deaac85",
+ "source": "JSAUX-E-INK-V1.3-Installer.zip",
+ "version": "1.3",
+ "zip_sha256": "c28c02b6e1c34eb2f4335b3b3d0c37b1c59228783a029168fb120b67ac4a47ca"
+}

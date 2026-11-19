@@ -1,0 +1,11 @@
+{
+ "comment": "Private CPython for heal-ladder step 6 (daemon role only). python-build-standalone install_only build; pinned 2026-11-14 from the GitHub release API digest.",
+ "abi": "cp314",
+ "version": "3.14.10",
+ "release": "20261110",
+ "filename": "cpython-3.14.10+20261110-x86_64-unknown-linux-gnu-install_only.tar.gz",
+ "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.14.10%2B20261110-x86_64-unknown-linux-gnu-install_only.tar.gz",
+ "sha256": "3fe0d7c0538eb5d190c34582992d26230532551355cbd789fabc6591621cfc07",
+ "size": 76373285,
+ "interpreter": "python/bin/python3"
+}

@@ -1,0 +1,43 @@
+Chaotic Pixel is © 2026 ChaoticSPARTAN1, licensed under GPL-3.0-or-later (see LICENSE), with the
+additional terms (author credit required) in the main NOTICE.md of Chaotic Screen Manager.
+
+It includes code derived from JSAUX PIXEL 1.2.0
+(https://github.com/JSAUX-Open-Source/JSAUX-PIXEL, commit fb46dc8), MIT licensed. Those files
+keep JSAUX's copyright and MIT permission notice below; the combined work is distributed under
+the GPL, which the MIT license allows:
+
+  src/chaotic_pixel/protocol/dy_frame.py   fork, body unchanged
+  src/chaotic_pixel/protocol/transport.py  fork, serial backend replaced (upstream/patches/transport.diff)
+
+Written independently (no V1.3 code, structure or strings):
+
+  src/chaotic_pixel/data/codex_quota.py         written for Chaotic from the public Codex formats
+                                                (openai/codex, Apache-2.0: the usage response, the
+                                                rollout, session_index and thread-writer-locks
+                                                files) with its own data model, timings and labels;
+                                                it fills the panel's AI Agent payload, whose field
+                                                names (conversations, primaryPercent,
+                                                secondaryPercent, tokensPrimary, tokensSecondary)
+                                                are fixed by the panel daemon interface
+
+Parts that follow the closed JSAUX PIXEL V1.3 package (which ships without a software licence):
+
+  src/chaotic_pixel/data/gamescope_frames.py    written for Chaotic against the Wayland wire
+                                                format and gamescope's protocol/gamescope-control.xml
+                                                (gamescope is BSD-2-Clause; only opcode and version
+                                                numbers are used); the socket-alias check and the
+                                                per-app query follow the approach of the V1.3
+                                                companion (refresh/jsaux_fps_wayland.py,
+                                                gamescope_socket() in refresh/jsaux-game-fps.py);
+                                                no V1.3 code is included
+
+The full JSAUX MIT licence text is in upstream/JSAUX-LICENSE.txt:
+  Copyright (c) 2026 JSAUX
+
+Not affiliated: this project is independent and is not affiliated with, endorsed by, sponsored
+by or supported by JSAUX, Valve, Anthropic or OpenAI. "JSAUX", "Steam", "Claude", "Claude Code",
+"Codex" and "OpenAI" are trademarks of their respective owners, used here only to name the
+hardware and software this project works with; no trademark rights are granted.
+
+Screen layouts are original work. They have not yet been compared with the closed V1.3 daemon's
+output.

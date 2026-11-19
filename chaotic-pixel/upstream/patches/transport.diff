@@ -1,0 +1,89 @@
+--- a/protocols/usb/transport.py
++++ b/protocols/usb/transport.py
+@@ -1,3 +1,10 @@
++# SPDX-License-Identifier: GPL-3.0-or-later
++# Chaotic Screen Manager, created by ChaoticSPARTAN1.
++# Additional terms (GPL-3.0 section 7, author credit): see NOTICE.md in the project root.
++# Forked from JSAUX-Open-Source/JSAUX-PIXEL protocols/usb/transport.py at fb46dc8 (MIT, see NOTICE).
++# Portions Copyright (c) 2026 JSAUX, under the MIT licence in ../../../upstream/JSAUX-LICENSE.txt.
++# Changes (see ../../../upstream/patches/transport.diff): the pyserial backend is replaced by
++# serial_posix.PosixSerial and port listing by discovery.list_allowlisted (sysfs, never opens a device).
+ """Host USB-serial transport for DY frames (open / write / reply / GIF session)."""
+ 
+ from __future__ import annotations
+@@ -39,22 +46,13 @@
+     description: str = ""
+ 
+ 
+-def require_pyserial():
+-    try:
+-        import serial  # type: ignore
+-        from serial.tools import list_ports  # type: ignore
+-    except ImportError as exc:  # pragma: no cover - exercised via CLI message
+-        raise ImportError(
+-            "pyserial is required for USB serial I/O. Install with: pip install pyserial"
+-        ) from exc
+-    return serial, list_ports
+-
+-
+ def list_candidate_ports(list_ports_fn=None) -> list[PortInfo]:
+     """Return serial ports whose USB VID/PID match the published allowlist."""
+     if list_ports_fn is None:
+-        _, list_ports = require_pyserial()
+-        list_ports_fn = list_ports.comports
++        from .discovery import list_allowlisted
++
++        return [PortInfo(device=p.device, vid=p.vid, pid=p.pid, description=p.description)
++                for p in list_allowlisted()]
+     found: list[PortInfo] = []
+     for port in list_ports_fn():
+         vid = getattr(port, "vid", None)
+@@ -174,18 +172,13 @@
+                 write_timeout=self.write_timeout_s,
+             )
+         else:
+-            serial, _ = require_pyserial()
+-            self._serial = serial.Serial(
++            from .serial_posix import PosixSerial
++
++            self._serial = PosixSerial(
+                 port=device,
+                 baudrate=self.baudrate,
+-                bytesize=serial.EIGHTBITS,
+-                parity=serial.PARITY_NONE,
+-                stopbits=serial.STOPBITS_ONE,
+                 timeout=self.reply_timeout_s,
+                 write_timeout=self.write_timeout_s,
+-                xonxoff=False,
+-                rtscts=False,
+-                dsrdtr=False,
+             )
+ 
+     def close(self) -> None:
+@@ -235,11 +228,24 @@
+                 last_error = exc
+         raise TransportError(f"exchange failed after retries: {last_error}")
+ 
++    def send(self, frame: bytes) -> None:
++        """Write a frame the firmware does not acknowledge (brightness), then pace.
++
++        Live capture 2026-11-14 (stock V1.3 daemon under strace, and Chaotic on the
++        same panel): the panel never replies to BRIGHTNESS (DY 01 02 ...), while
++        POWER, GIF begin/chunk/end do reply. Stock writes brightness without waiting;
++        waiting for a reply made every reconnect fail after 3 x reply timeout.
++        """
++        if self._serial is None:
++            raise TransportError("serial port is not open")
++        self._write(frame)
++        time.sleep(self.inter_packet_delay_s)
++
+     def set_power(self, enabled: bool) -> ParsedFrame:
+         return self.exchange(build_screen_power(enabled))
+ 
+-    def set_brightness(self, brightness: int) -> ParsedFrame:
+-        return self.exchange(build_brightness(brightness))
++    def set_brightness(self, brightness: int) -> None:
++        self.send(build_brightness(brightness))
+ 
+     def play_animation(self, animation_id: int) -> ParsedFrame:
+         return self.exchange(build_builtin_animation(animation_id))

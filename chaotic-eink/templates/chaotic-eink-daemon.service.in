@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Chaotic Screen Manager, created by ChaoticSPARTAN1.
+# Additional terms (GPL-3.0 section 7, author credit): see NOTICE.md in the project root.
+[Unit]
+Description=Chaotic E-Ink daemon (JSAUX E-Ink faceplate, Decky-free)
+ConditionPathExists=@OWNER_FLAG@
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+Environment=PYTHONPATH=@APP_DIR@ PYTHONNOUSERSITE=1
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+@UNIT_ENV@UnsetEnvironment=LD_PRELOAD LD_LIBRARY_PATH PYTHONHOME PYTHONSTARTUP
+ExecStart=@PYTHON@ -B -S -P -m chaotic_eink.launcher daemon
+Restart=on-failure
+RestartSec=30
+MemoryMax=400M
+
+[Install]
+WantedBy=default.target

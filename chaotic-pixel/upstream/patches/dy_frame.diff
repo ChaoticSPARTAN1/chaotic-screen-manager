@@ -1,0 +1,12 @@
+--- a/protocols/usb/dy_frame.py
++++ b/protocols/usb/dy_frame.py
+@@ -1,3 +1,9 @@
++# SPDX-License-Identifier: GPL-3.0-or-later
++# Chaotic Screen Manager, created by ChaoticSPARTAN1.
++# Additional terms (GPL-3.0 section 7, author credit): see NOTICE.md in the project root.
++# Forked from JSAUX-Open-Source/JSAUX-PIXEL protocols/usb/dy_frame.py at fb46dc8 (MIT, see NOTICE).
++# Portions Copyright (c) 2026 JSAUX, under the MIT licence in ../../../upstream/JSAUX-LICENSE.txt.
++# Changes: these header lines only. Keep the body identical so a diff against upstream stays trivial.
+ """Host-side DY USB-serial frame codec (connection protocol only).
+ 
+ Brand-neutral reference codec for secondary development. Pair with
