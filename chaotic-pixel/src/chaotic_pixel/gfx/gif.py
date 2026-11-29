@@ -19,7 +19,7 @@ from .canvas import Canvas, Color
 
 
 # --------------------------------------------------------------------------- LZW
-def lzw_encode(indices: bytes | bytearray, min_code_size: int) -> bytes:
+def lzw_encode(indices: bytes | bytearray, min_code_size: int, *, fixed_width: bool = False) -> bytes:
     clear = 1 << min_code_size
     eoi = clear + 1
     out = bytearray()
@@ -37,6 +37,8 @@ def lzw_encode(indices: bytes | bytearray, min_code_size: int) -> bytes:
             bit_len -= 8
 
     table: dict[tuple[int, int], int] = {}
+    # Leave room for the final decoder insertion before CLEAR or EOI.
+    table_limit = (1 << code_size) - 1 if fixed_width else 4096
     next_code = eoi + 1
     emit(clear)
     if not indices:
@@ -52,7 +54,7 @@ def lzw_encode(indices: bytes | bytearray, min_code_size: int) -> bytes:
             prefix = code
             continue
         emit(prefix)
-        if next_code < 4096:
+        if next_code < table_limit:
             table[key] = next_code
             next_code += 1
             if next_code > (1 << code_size) and code_size < 12:
@@ -150,7 +152,7 @@ def _sub_blocks(data: bytes) -> bytes:
 
 
 def encode_gif(frames: Sequence[GifFrame], palette: Sequence[Color], *, loop: bool = True,
-               partial: bool = True) -> bytes:
+               partial: bool = True, fixed_width: bool = False) -> bytes:
     """Encode frames whose pixels all occur in ``palette`` (<= 256 colours)."""
     if not frames:
         raise ValueError("no frames")
@@ -170,7 +172,7 @@ def encode_gif(frames: Sequence[GifFrame], palette: Sequence[Color], *, loop: bo
     if loop and len(frames) > 1:
         out += b"\x21\xFF\x0BNETSCAPE2.0\x03\x01\x00\x00\x00"
     prev: Canvas | None = None
-    min_code = max(2, bits)
+    min_code = 8 if fixed_width else max(2, bits)
     for f in frames:
         c = f.canvas
         if (c.w, c.h) != (w, h):
@@ -193,10 +195,19 @@ def encode_gif(frames: Sequence[GifFrame], palette: Sequence[Color], *, loop: bo
             except KeyError as exc:
                 raise ValueError(f"pixel colour {exc.args[0]} not in palette") from None
         out.append(min_code)
-        out += _sub_blocks(lzw_encode(idx, min_code))
+        out += _sub_blocks(lzw_encode(idx, min_code, fixed_width=fixed_width))
         prev = c
     out.append(0x3B)
     return bytes(out)
+
+
+def repaint_variant(data: bytes) -> bytes:
+    """Give our opaque GIF a different wire checksum without changing any pixels or its size."""
+    palette_end = 13 + 3 * (2 << (data[10] & 7))
+    # Our encoder writes a global palette, optionally a loop extension, then a GCE
+    # with transparency disabled. Its transparent-color index is ignored by GIF decoders.
+    index = data.index(b"\x21\xf9\x04\x04", palette_end) + 6
+    return data[:index] + b"\x01" + data[index + 1:]
 
 
 # --------------------------------------------------------------------------- decoder

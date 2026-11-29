@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import datetime as dt
 import unittest
+from unittest.mock import Mock
 
 from tests import _util  # noqa: F401
 from chaotic_pixel.core.automation import Automation
@@ -101,6 +102,20 @@ def run(app, seconds, step=0.1, perf_fn=None):
 
 
 class RefreshPolicyTests(unittest.TestCase):
+    def test_repaint_requested_during_render_reaches_the_next_upload(self):
+        app = FakeApp("system")
+        scheduler = Scheduler(app, clock=Clock(1000), mono=Clock(1000))
+        app.hw.show = Mock(side_effect=lambda *a, **kw: scheduler.force(repaint=True))
+        self.assertTrue(scheduler.tick())
+        self.assertFalse(app.hw.show.call_args.kwargs["force"])
+        app.hw.show.side_effect = None
+        self.assertTrue(scheduler.tick())
+        self.assertTrue(app.hw.show.call_args.kwargs["force"])
+        self.assertFalse(scheduler.tick())
+        scheduler.force()
+        self.assertTrue(scheduler.tick())
+        self.assertFalse(app.hw.show.call_args.kwargs["force"])
+
     def test_clock_uploads_once_per_minute(self):
         app = FakeApp("clock")
         run(app, 180)

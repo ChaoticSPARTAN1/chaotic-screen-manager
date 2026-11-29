@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 (2026-11-29)
+
+* System Monitor uses fixed-width GIF codes for still readings to mitigate shifted rows during idle operation. The configured byte limit still applies.
+* An explicit refresh, wake or reconnect resends image data when the panel reports a cache hit. Split serial reply headers are reassembled, and a GIF acknowledgment must contain a status byte.
+* After updating an existing installation, run `systemctl --user restart chaotic-pixel.service` to load the new driver. Use `chaotic-pixel refresh_now` to request a repaint in place.
+
 ## Unreleased (2026-11-15)
 
 * FPS in Gaming Mode: new `gamescope_control` source (gamescope's per-app frame time over its Wayland

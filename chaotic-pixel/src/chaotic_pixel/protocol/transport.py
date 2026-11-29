@@ -5,6 +5,7 @@
 # Portions Copyright (c) 2026 JSAUX, under the MIT licence in ../../../upstream/JSAUX-LICENSE.txt.
 # Changes (see ../../../upstream/patches/transport.diff): the pyserial backend is replaced by
 # serial_posix.PosixSerial and port listing by discovery.list_allowlisted (sysfs, never opens a device).
+# GIF sessions validate replies and support a full repaint when the panel caches an image.
 """Host USB-serial transport for DY frames (open / write / reply / GIF session)."""
 
 from __future__ import annotations
@@ -103,7 +104,11 @@ def _try_extract_frame(
     while True:
         start = buf.find(HEADER)
         if start < 0:
-            buf.clear()
+            # Serial reads may split the two-byte header.
+            if buf.endswith(HEADER[:1]):
+                del buf[:-1]
+            else:
+                buf.clear()
             return None
         if start > 0:
             del buf[:start]
@@ -250,7 +255,8 @@ class UsbSerialTransport:
     def play_animation(self, animation_id: int) -> ParsedFrame:
         return self.exchange(build_builtin_animation(animation_id))
 
-    def upload_gif(self, gif_data: bytes, *, chunk_size: int | None = None) -> ParsedFrame:
+    def upload_gif(self, gif_data: bytes, *, chunk_size: int | None = None,
+                   cache_alternative: bytes | None = None) -> ParsedFrame:
         if not gif_data:
             raise TransportError("gif payload is empty")
         kwargs = {} if chunk_size is None else {"chunk_size": int(chunk_size)}
@@ -258,29 +264,32 @@ class UsbSerialTransport:
         last_error: Exception | None = None
         for _ in range(self.session_retries):
             try:
-                return self._upload_gif_once(transfer)
+                finish, cached = self._upload_gif_once(transfer)
+                if cached and cache_alternative is not None:
+                    finish, cached = self._upload_gif_once(encode_gif_upload(cache_alternative, **kwargs))
+                    if cached:
+                        raise TransportError("device skipped both GIF transfers during repaint")
+                return finish
             except TransportError as exc:
                 last_error = exc
                 time.sleep(self.inter_packet_delay_s)
         raise TransportError(f"gif upload failed after session retries: {last_error}")
 
-    def _upload_gif_once(self, transfer: EncodedTransfer) -> ParsedFrame:
+    def _upload_gif_once(self, transfer: EncodedTransfer) -> tuple[ParsedFrame, bool]:
         begin = self.exchange(transfer.preamble)
-        status = begin.payload[0] if begin.payload else 0xFF
-        if status == 0x00:
+        if not begin.payload or begin.payload[0] == 0x00:
             raise TransportError("device rejected GIF begin")
-        if status != 0x02:
+        cached = begin.payload[0] == 0x02
+        if not cached:
             for chunk in transfer.chunks:
                 reply = self.exchange(chunk)
-                chunk_status = reply.payload[0] if reply.payload else 0xFF
-                if chunk_status == 0x00:
+                if not reply.payload or reply.payload[0] == 0x00:
                     raise TransportError("device rejected GIF chunk")
         finish_timeout = min(30.0, max(self.reply_timeout_s, 1.0 + len(transfer.chunks) * 0.05))
         finish = self.exchange(transfer.finish, reply_timeout_s=finish_timeout)
-        finish_status = finish.payload[0] if finish.payload else 0xFF
-        if finish_status == 0x00:
+        if not finish.payload or finish.payload[0] == 0x00:
             raise TransportError("device rejected GIF finalize")
-        return finish
+        return finish, cached
 
     def _drain_input(self) -> None:
         """Drop stale RX bytes so a previous reply cannot match the next command."""

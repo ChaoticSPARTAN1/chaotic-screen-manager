@@ -12,8 +12,11 @@ from tests import _util  # noqa: F401
 from chaotic_pixel.core import hw
 from chaotic_pixel.core.hw import Content, HardwareController, apply_power_guard, encode_content, hw_brightness
 from chaotic_pixel.devtools.virtual_panel import VirtualPanel
+from chaotic_pixel.devtools.fixtures import fixed_context
 from chaotic_pixel.gfx.canvas import Canvas
+from chaotic_pixel.gfx.gif import decode_gif
 from chaotic_pixel.protocol.transport import UsbSerialTransport
+from chaotic_pixel.screens.clocks import SystemScreen
 
 
 class BrightnessTests(unittest.TestCase):
@@ -36,6 +39,31 @@ class BrightnessTests(unittest.TestCase):
 
 
 class GuardTests(unittest.TestCase):
+    def test_idle_system_frames_use_fixed_width_codes_and_preserve_pixels(self):
+        screen = SystemScreen()
+        ctx = fixed_context(screen)
+        ctx.data = dict(ctx.data)
+        for gpu, fps in [(9, 20), (11, 20), (0, 19), (100, 120)]:
+            with self.subTest(gpu=gpu, fps=fps):
+                ctx.data.update(perf={"cpu": 3, "gpu": gpu, "ram": 35},
+                                fps={"fps": fps, "fps_source": "game"})
+                content = screen.render(ctx)
+                gif = encode_content(content, 1024).gif
+                self.assertEqual(decode_gif(gif).frames[0].canvas, content.frames[0])
+                palette_end = 13 + 3 * (2 << (gif[10] & 7))
+                code_start = palette_end + 8 + 10  # graphic control + image descriptor
+                self.assertEqual(gif[code_start], 8)
+                packed = bytearray()
+                i = code_start + 1
+                while gif[i]:
+                    n = gif[i]
+                    packed.extend(gif[i + 1:i + 1 + n])
+                    i += 1 + n
+                bits = int.from_bytes(packed, "little")
+                codes = [(bits >> offset) & 511 for offset in range(0, len(packed) * 8 - 8, 9)]
+                self.assertEqual((codes[0], codes[-1]), (256, 257))
+                self.assertGreater(codes.count(256), 1)
+
     def test_bright_animation_capped(self):
         frames = [Canvas(fill=(255, 255, 255)), Canvas(fill=(250, 250, 250))]
         out, changes = apply_power_guard(Content(frames, [40, 40]), "strong", 160)
@@ -119,10 +147,33 @@ class ControllerTests(unittest.TestCase):
         self.vp.state.power = None
         self.vp.state.brightness = None
         self.assertTrue(self.vp.wait_for(lambda s: s.power is True and s.brightness == 30, 10))
-        # same content again: device answers begin status 02 (already stored) -> no chunk re-send
-        self.assertTrue(self.vp.wait_for(lambda s: s.begins_skipped >= 1 or len(s.gifs) >= 2, 10))
+        self.assertTrue(self.vp.wait_for(lambda s: len(s.gifs) >= 2, 10))
+        self.assertGreaterEqual(self.vp.state.begins_skipped, 1)
+        self.assertNotEqual(self.vp.state.gifs[0], self.vp.state.gifs[-1])
+        self.assertEqual(self.vp.state.decoded[0].frames[0].canvas,
+                         self.vp.state.decoded[-1].frames[0].canvas)
         self.assertGreater(len(self.vp.state.commands), before)
         self.assertGreaterEqual(self.connects, 2)
+
+    def test_refresh_survives_a_newer_reading_and_subsequent_dedupe(self):
+        content = Content.still(self._img((0, 80, 0)), "system")
+        self.hw.show(content)
+        self.assertTrue(self.vp.wait_for(lambda s: len(s.gifs) == 1, 5))
+        for count in (2, 3):
+            # Hold the worker while a regular reading replaces the pending repaint.
+            with self.hw._cv:
+                self.hw.show(content, force=True)
+                self.hw.show(content)
+            self.assertTrue(self.vp.wait_for(lambda s: len(s.gifs) == count, 5))
+            self.assertEqual(self.vp.state.decoded[-1].frames[0].canvas, content.frames[0])
+        self.assertEqual(self.vp.state.gifs[0], self.vp.state.gifs[2])
+        import time
+        self.hw.show(content)
+        deadline = time.monotonic() + 5
+        while self.hw.state.skipped_duplicates == 0 and time.monotonic() < deadline:
+            time.sleep(0.02)
+        self.assertEqual(self.hw.state.skipped_duplicates, 1)
+        self.assertEqual(len(self.vp.state.gifs), 3)
 
     def test_unplug_is_logged_and_recovers(self):
         """The owner's replug test (2026-11-15): link lost -> logged -> reconnected -> logged."""

@@ -29,6 +29,25 @@ UPSTREAM = Path(_MIRROR) / "protocols/usb/dy_frame.py" if _MIRROR else Path("/no
 
 
 class DyFrameTests(unittest.TestCase):
+    def test_ack_header_can_span_two_reads(self):
+        from chaotic_pixel.protocol.transport import _try_extract_frame
+        ack = build_standard_frame(1, 11, b"\x01")
+        buf = bytearray(b"noise" + ack[:1])
+        self.assertIsNone(_try_extract_frame(buf, 1, 11))
+        buf.extend(ack[1:])
+        self.assertEqual(_try_extract_frame(buf, 1, 11).payload, b"\x01")
+
+    def test_each_gif_phase_requires_a_status_byte(self):
+        from unittest.mock import Mock
+        for missing in range(3):
+            with self.subTest(missing=missing):
+                bus = UsbSerialTransport(auto_open=False, session_retries=1, inter_packet_delay_s=0)
+                replies = [parse_frame(build_standard_frame(t, c, b"" if i == missing else b"\x01"))
+                           for i, (t, c) in enumerate([(1, 4), (2, 2), (1, 11)])]
+                bus.exchange = Mock(side_effect=replies)
+                with self.assertRaises(TransportError):
+                    bus.upload_gif(b"test")
+
     def test_crc16_reference_sample(self):
         self.assertEqual(crc16_kermit(bytes.fromhex("445901040008000004A46CEAA064")), 0x2CF6)
 

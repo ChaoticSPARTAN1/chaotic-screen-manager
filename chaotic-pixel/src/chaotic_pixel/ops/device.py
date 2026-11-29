@@ -190,8 +190,7 @@ def refresh_now(app, p):
         if p["screen"] not in app.screens.screens:
             raise OpError("unknown_screen", p["screen"])
         app.activate(p["screen"], persist=False)
-    app.scheduler.force()
-    app.hw._last_sent_sha = None
+    app.scheduler.force(repaint=True)
     return {"refreshed": True}
 
 

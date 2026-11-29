@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 from ..gfx.canvas import Canvas
-from ..gfx.gif import GifFrame, encode_gif
+from ..gfx.gif import GifFrame, encode_gif, repaint_variant
 from ..gfx.quantize import quantize
 from ..protocol import dy_frame
 from ..protocol.transport import TransportError
@@ -110,7 +110,13 @@ def encode_content(content: Content, limit: int = GIF_LIMIT) -> EncodeReport:
     changes: list[str] = []
     while True:
         q, pal = quantize(frames)
-        data = encode_gif([GifFrame(f, d) for f, d in zip(q, delays)], pal, loop=content.loop)
+        images = [GifFrame(f, d) for f, d in zip(q, delays)]
+        # A nine-bit stream avoids mid-raster dictionary width changes on the panel
+        # as System Monitor switches between low-color idle readings.
+        fixed_width = content.label == "system" and len(images) == 1
+        data = encode_gif(images, pal, loop=content.loop, fixed_width=fixed_width)
+        if fixed_width and len(data) > limit:
+            data = encode_gif(images, pal, loop=content.loop)
         if len(data) <= limit or len(frames) == 1:
             break
         # halve the frame count, keeping total duration
@@ -178,7 +184,8 @@ class HardwareController:
         self._transport = None
         self._port_info: dict = {}
         self._cv = threading.Condition()
-        self._pending: tuple[Content, bool] | None = None
+        self._pending = False
+        self._repaint = False
         self._commands: list[tuple[str, object]] = []
         self._last_sent_sha: str | None = None
         self._last_upload_t = -1e9
@@ -209,7 +216,8 @@ class HardwareController:
         with self._cv:
             self.current = guarded
             self.current_gif = report
-            self._pending = (guarded, force)
+            self._pending = True
+            self._repaint |= force
             self._cv.notify_all()
         return report
 
@@ -316,7 +324,7 @@ class HardwareController:
                     cb()
                 except Exception as exc:  # pragma: no cover
                     LOG.warning("tick callback failed: %s", exc)
-            if pending is not None and self.state.connected and not self.state.sleeping:
+            if pending and self.state.connected and not self.state.sleeping:
                 self._maybe_upload()
         self._close()
 
@@ -414,9 +422,9 @@ class HardwareController:
             return   # the take-over sequence shows its test frame, then sets the real brightness
         self._send_brightness()
         self._last_sent_sha = None
-        if self.current is not None:
-            with self._cv:
-                self._pending = (self.current, True)
+        with self._cv:
+            self._pending = self.current is not None
+            self._repaint = True
 
     def _health_check(self) -> None:
         port = self.state.port
@@ -435,31 +443,33 @@ class HardwareController:
         if self.clock() - self._last_upload_t < min_gap:
             return
         with self._cv:
-            pending, self._pending = self._pending, None
-        if pending is None:
-            return
-        _content, force = pending
-        report = self.current_gif
-        if report is None:
-            return
+            if not self._pending:
+                return
+            report = self.current_gif
+            label = self.current.label
+            force = self._repaint
+            self._pending = self._repaint = False
         sha = hashlib.sha256(report.gif).hexdigest()
         if sha == self._last_sent_sha and not force:
             self.state.skipped_duplicates += 1
             return
         t0 = time.monotonic()
         try:
-            self._transport.upload_gif(report.gif)
+            if force:
+                self._transport.upload_gif(report.gif, cache_alternative=repaint_variant(report.gif))
+            else:
+                self._transport.upload_gif(report.gif)
         except (TransportError, OSError) as exc:
             with self._cv:
-                if self._pending is None:
-                    self._pending = pending
+                self._pending = True
+                self._repaint |= force
             self._lost(exc)
             return
         self._last_sent_sha = sha
         self._last_upload_t = self.clock()
         self.state.uploads += 1
         self.state.last_upload = {"at": time.time(), "bytes": report.bytes, "frames": report.frames,
-                                  "label": self.current.label if self.current else "",
+                                  "label": label,
                                   "ms": round((time.monotonic() - t0) * 1000), "sha256": sha[:16]}
         self.state.last_error = None
         self._emit("hw_upload", **self.state.last_upload)

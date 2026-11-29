@@ -60,7 +60,6 @@ class Scheduler:
         self.lock = threading.RLock()
         self._last_key = None
         self._last_render = -1e9
-        self._force = False
         self._damped: dict | None = None
         self._consumer_needs: tuple = ()
         self._stop = threading.Event()
@@ -71,6 +70,7 @@ class Scheduler:
         # ``served`` -- get_preview waits on this so it never returns the previous screen's frames
         self.requested = 0
         self.served = 0
+        self._repaint_request = 0
 
     # ---- control ------------------------------------------------------------------------
     def start(self) -> None:
@@ -82,10 +82,11 @@ class Scheduler:
         if self._thread:
             self._thread.join(2)
 
-    def force(self) -> None:
+    def force(self, *, repaint: bool = False) -> None:
         with self.lock:
             self.requested += 1
-            self._force = True
+            if repaint:
+                self._repaint_request = self.requested
 
     def wait_rendered(self, timeout: float = 2.0) -> bool:
         """Block until every view change requested so far has been rendered (or ``timeout``)."""
@@ -106,21 +107,18 @@ class Scheduler:
             self.overlays = [o for o in self.overlays if o.kind != "content"]
             self.overlays.append(Overlay("content", self.clock() + duration_s, label, content=content))
             self.requested += 1
-            self._force = True
 
     def push_screen(self, screen: str, params: dict, duration_s: float) -> None:
         with self.lock:
             self.overlays = [o for o in self.overlays if o.kind != "screen"]
             self.overlays.append(Overlay("screen", self.clock() + duration_s, screen, screen=screen, params=params))
             self.requested += 1
-            self._force = True
 
     def clear(self) -> int:
         with self.lock:
             n = len(self.overlays)
             self.overlays = []
             self.requested += 1
-            self._force = True
             return n
 
     # ---- view ----------------------------------------------------------------------------
@@ -163,7 +161,10 @@ class Scheduler:
     def tick(self) -> bool:
         """One scheduling step. Returns True when something was rendered."""
         app = self.app
-        req = self.requested          # captured before the view is computed
+        with self.lock:
+            req = self.requested      # requests arriving during this render belong to the next tick
+            force = req > self.served
+            repaint = self._repaint_request > self.served
         now = self.clock()
         kind, overlay, sid, params = self.effective()
         badge = self.badge()
@@ -187,12 +188,11 @@ class Scheduler:
                 LOG.warning("tick_key of %s failed: %s", sid, exc)
                 key = (sid, "error", str(exc))
         min_gap = (screen.min_interval_ms if screen else 250) / 1000.0
-        if not self._force and key == self._last_key:
+        if not force and key == self._last_key:
             self.served = max(self.served, req)   # nothing changed: the shown frames are current
             return False
-        if not self._force and self.mono() - self._last_render < min_gap:
+        if not force and self.mono() - self._last_render < min_gap:
             return False
-        self._force = False
         if kind == "content":
             content = overlay.content
         else:
@@ -216,7 +216,7 @@ class Scheduler:
         self.renders += 1
         self.last_view = {"kind": kind, "screen": sid or None, "label": overlay.label if overlay else sid,
                           "badge": badge, "at": now}
-        app.hw.show(content)
+        app.hw.show(content, force=repaint)
         self.served = max(self.served, req)
         return True
 
