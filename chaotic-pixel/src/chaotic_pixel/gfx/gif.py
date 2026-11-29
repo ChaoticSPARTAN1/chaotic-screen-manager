@@ -19,7 +19,8 @@ from .canvas import Canvas, Color
 
 
 # --------------------------------------------------------------------------- LZW
-def lzw_encode(indices: bytes | bytearray, min_code_size: int, *, fixed_width: bool = False) -> bytes:
+def lzw_encode(indices: bytes | bytearray, min_code_size: int, *, fixed_width: bool = False,
+               literal_row_width: int = 0) -> bytes:
     clear = 1 << min_code_size
     eoi = clear + 1
     out = bytearray()
@@ -35,6 +36,21 @@ def lzw_encode(indices: bytes | bytearray, min_code_size: int, *, fixed_width: b
             out.append(bit_buf & 0xFF)
             bit_buf >>= 8
             bit_len -= 8
+
+    if literal_row_width:
+        # Keep each scanline independent. Clear before the decoder can widen,
+        # and emit only palette indices, so a pixel never depends on an earlier row.
+        group = clear - 2
+        for start in range(0, len(indices), literal_row_width):
+            row = indices[start:start + literal_row_width]
+            for pos in range(0, len(row), group):
+                emit(clear)
+                for pixel in row[pos:pos + group]:
+                    emit(pixel)
+        emit(eoi)
+        if bit_len:
+            out.append(bit_buf & 0xFF)
+        return bytes(out)
 
     table: dict[tuple[int, int], int] = {}
     # Leave room for the final decoder insertion before CLEAR or EOI.
@@ -201,9 +217,33 @@ def encode_gif(frames: Sequence[GifFrame], palette: Sequence[Color], *, loop: bo
     return bytes(out)
 
 
+def encode_panel_still(canvas: Canvas) -> bytes:
+    """A standalone dashboard still with a global palette and literal scanlines."""
+    pixels = list(zip(canvas.buf[::3], canvas.buf[1::3], canvas.buf[2::3]))
+    palette = list(dict.fromkeys(pixels))
+    if len(palette) > 256:
+        raise ValueError("panel still requires a quantized canvas")
+    bits = max(2, _palette_bits(len(palette)))
+    lut = {color: i for i, color in enumerate(palette)}
+    indices = bytes(lut[color] for color in pixels)
+    out = bytearray(b"GIF89a")
+    out += struct.pack("<HHBBB", canvas.w, canvas.h, 0xA0 | (bits - 1), 0, 0)
+    for color in palette:
+        out.extend(color)
+    out += bytes(3 * ((1 << bits) - len(palette)))
+    out += b"," + struct.pack("<HHHHBB", 0, 0, canvas.w, canvas.h, 0, bits)
+    out += _sub_blocks(lzw_encode(indices, bits, literal_row_width=canvas.w))
+    out.append(0x3B)
+    return bytes(out)
+
+
 def repaint_variant(data: bytes) -> bytes:
     """Give our opaque GIF a different wire checksum without changing any pixels or its size."""
     palette_end = 13 + 3 * (2 << (data[10] & 7))
+    if data[palette_end] == 0x2C:
+        # A plain still starts with its image descriptor. The source color
+        # resolution hint is independent of palette size and pixel indices.
+        return data[:10] + bytes([data[10] ^ 0x10]) + data[11:]
     # Our encoder writes a global palette, optionally a loop extension, then a GCE
     # with transparency disabled. Its transparent-color index is ignored by GIF decoders.
     index = data.index(b"\x21\xf9\x04\x04", palette_end) + 6

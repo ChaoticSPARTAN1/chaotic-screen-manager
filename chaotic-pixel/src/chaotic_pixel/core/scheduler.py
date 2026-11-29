@@ -170,7 +170,8 @@ class Scheduler:
         badge = self.badge()
         conflict = app.owner.conflict if app.config.settings.get("doctor_glyph", True) else None
         if kind == "content":
-            key = ("content", id(overlay), conflict)
+            presentation = ("content", id(overlay), conflict)
+            key = (presentation,)
             screen = None
         else:
             screen = app.screens.screens.get(sid) or app.screens.screens["clock"]
@@ -180,14 +181,19 @@ class Scheduler:
                 app.providers.acquire("screen", needs)
                 self._consumer_needs = needs
             ctx = self._context(screen, params, now)
+            presentation = (kind, sid, repr(sorted(params.items())),
+                            None if sid == "agent_status" else (badge or {}).get("state"),
+                            (badge or {}).get("source"), conflict)
             try:
-                key = (sid, repr(sorted(params.items())), screen.tick_key(ctx),
-                       None if sid == "agent_status" else (badge or {}).get("state"),
-                       (badge or {}).get("source"), conflict)
+                key = (presentation, screen.tick_key(ctx))
             except Exception as exc:
                 LOG.warning("tick_key of %s failed: %s", sid, exc)
-                key = (sid, "error", str(exc))
+                key = (presentation, "error", str(exc))
         min_gap = (screen.min_interval_ms if screen else 250) / 1000.0
+        if sid == "system" and self._last_key and self._last_key[0] == presentation:
+            # Distinct GIF uploads write flash on the original board. Pace
+            # telemetry while allowing badges, warnings and screen changes through.
+            min_gap = max(min_gap, 10.0)
         if not force and key == self._last_key:
             self.served = max(self.served, req)   # nothing changed: the shown frames are current
             return False

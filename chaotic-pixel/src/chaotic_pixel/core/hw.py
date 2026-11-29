@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 from ..gfx.canvas import Canvas
-from ..gfx.gif import GifFrame, encode_gif, repaint_variant
+from ..gfx.gif import GifFrame, encode_gif, encode_panel_still, repaint_variant
 from ..gfx.quantize import quantize
 from ..protocol import dy_frame
 from ..protocol.transport import TransportError
@@ -111,11 +111,14 @@ def encode_content(content: Content, limit: int = GIF_LIMIT) -> EncodeReport:
     while True:
         q, pal = quantize(frames)
         images = [GifFrame(f, d) for f, d in zip(q, delays)]
-        # A nine-bit stream avoids mid-raster dictionary width changes on the panel
-        # as System Monitor switches between low-color idle readings.
-        fixed_width = content.label == "system" and len(images) == 1
-        data = encode_gif(images, pal, loop=content.loop, fixed_width=fixed_width)
-        if fixed_width and len(data) > limit:
+        if content.label == "system" and len(images) == 1:
+            data = encode_panel_still(q[0])
+            if len(data) > limit:
+                changes.append(f"dashboard still needs {len(data)} bytes; using compact encoding")
+                data = encode_gif(images, pal, loop=content.loop, fixed_width=True)
+                if len(data) > limit:
+                    data = encode_gif(images, pal, loop=content.loop)
+        else:
             data = encode_gif(images, pal, loop=content.loop)
         if len(data) <= limit or len(frames) == 1:
             break

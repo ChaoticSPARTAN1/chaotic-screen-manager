@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 (2026-11-29)
+
+* System Monitor sends standalone stills with independent rows of palette indices. This addresses misplaced and broken pixels seen on a physical panel with earlier GIF encodings.
+* System Monitor automatically redraws changing readings at most once every ten seconds, using the latest sample. Badges, warnings, manual refresh and screen changes remain responsive.
+* The default 32 KiB GIF limit accommodates these stills. A smaller custom byte limit can cause the driver to use the previous compact encoding.
+* Restart an existing daemon after updating with `systemctl --user restart chaotic-pixel.service`.
+
 ## 0.1.2 (2026-11-29)
 
 * System Monitor uses fixed-width GIF codes for still readings to mitigate shifted rows during idle operation. The configured byte limit still applies.

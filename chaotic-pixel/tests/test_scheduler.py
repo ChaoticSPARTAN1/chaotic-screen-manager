@@ -142,15 +142,45 @@ class RefreshPolicyTests(unittest.TestCase):
 
     def test_metric_changes_and_do_not_disturb(self):
         def wobble(t):
-            return {"cpu": 40 + (3 if int(t) % 2 else 0), "gpu": 10, "ram": 50}
+            return {"cpu": 40 + (3 if int(t / 10) % 2 else 0), "gpu": 10, "ram": 50}
         app = FakeApp("system", data={"fps": {"fps": 60}})
-        run(app, 10, perf_fn=wobble)
+        run(app, 31, perf_fn=wobble)
         busy = len(app.hw.shown)
-        self.assertGreaterEqual(busy, 9, "CPU changes re-render about once per second")
+        self.assertEqual(busy, 4, "initial reading and three updates")
         calm = FakeApp("system", data={"fps": {"fps": 60}}, do_not_disturb=True)
-        run(calm, 10, perf_fn=wobble)
+        run(calm, 31, perf_fn=wobble)
         self.assertEqual(len(calm.hw.shown), 1, "changes below 6 points are held")
         self.assertEqual(damp({"cpu": 40}, {"cpu": 47}, 6)["cpu"], 47)
+
+    def test_system_throttles_only_telemetry(self):
+        app = FakeApp("system", data={"perf": {"cpu": 5}})
+        clock = Clock(1000)
+        s = Scheduler(app, clock=clock, mono=clock)
+        s.badge = Mock(return_value=None)
+        self.assertTrue(s.tick())
+        clock.t += 0.5
+        app.providers.data["perf"]["cpu"] = 20
+        self.assertFalse(s.tick())
+        s.badge.return_value = {"state": "done", "source": "test"}
+        self.assertTrue(s.tick(), "a short-lived badge must appear before the next telemetry update")
+        clock.t += 8.0
+        s.badge.return_value = None
+        self.assertTrue(s.tick(), "badge expiry must redraw promptly")
+        clock.t += 1.0
+        app.providers.data["perf"]["cpu"] = 30
+        self.assertFalse(s.tick())
+        app.owner.conflict = "device conflict"
+        self.assertTrue(s.tick(), "warnings must appear promptly")
+        clock.t += 1.0
+        app.owner.conflict = None
+        self.assertTrue(s.tick())
+        clock.t += 9.0
+        app.providers.data["perf"]["cpu"] = 40
+        self.assertFalse(s.tick())
+        clock.t += 1.0
+        app.providers.data["perf"]["cpu"] = 60
+        self.assertTrue(s.tick())
+        self.assertFalse(s.tick())
 
     def test_rate_floor(self):
         def every_tick(t):

@@ -14,7 +14,7 @@ from chaotic_pixel.core.hw import Content, HardwareController, apply_power_guard
 from chaotic_pixel.devtools.virtual_panel import VirtualPanel
 from chaotic_pixel.devtools.fixtures import fixed_context
 from chaotic_pixel.gfx.canvas import Canvas
-from chaotic_pixel.gfx.gif import decode_gif
+from chaotic_pixel.gfx.gif import decode_gif, repaint_variant
 from chaotic_pixel.protocol.transport import UsbSerialTransport
 from chaotic_pixel.screens.clocks import SystemScreen
 
@@ -39,7 +39,37 @@ class BrightnessTests(unittest.TestCase):
 
 
 class GuardTests(unittest.TestCase):
-    def test_idle_system_frames_use_fixed_width_codes_and_preserve_pixels(self):
+    def test_dashboard_stills_match_the_panel_trials(self):
+        screen = SystemScreen()
+        ctx = fixed_context(screen)
+        ctx.data = dict(ctx.data)
+        for gpu, cpu in ((7, 4), (11, 8)):
+            ctx.data.update(perf={"cpu": cpu, "gpu": gpu, "ram": 38},
+                            fps={"fps": 60, "fps_source": "display"})
+            content = screen.render(ctx)
+            gif = encode_content(content).gif
+            pos = 13 + 3 * (2 << (gif[10] & 7))
+            self.assertEqual(gif[pos], 0x2C)
+            width = gif[pos + 10] + 1
+            self.assertEqual(width, 4)
+            pos += 11
+            packed = bytearray()
+            while gif[pos]:
+                n = gif[pos]
+                packed.extend(gif[pos + 1:pos + 1 + n])
+                pos += n + 1
+            codes = [code for byte in packed for code in (byte & 15, byte >> 4)]
+            end = codes.index(9)
+            self.assertEqual(codes[:end].count(8), 54 * 11)
+            self.assertEqual(sum(code < 8 for code in codes[:end]), 64 * 54)
+            self.assertLessEqual(max(codes[:end]), 8)
+            alt = repaint_variant(gif)
+            self.assertNotEqual(alt, gif)
+            self.assertEqual(len(alt), len(gif))
+            for data in (gif, alt):
+                self.assertEqual(decode_gif(data).frames[0].canvas, content.frames[0])
+
+    def test_small_budget_system_frames_use_fixed_width_codes_and_preserve_pixels(self):
         screen = SystemScreen()
         ctx = fixed_context(screen)
         ctx.data = dict(ctx.data)
@@ -48,7 +78,10 @@ class GuardTests(unittest.TestCase):
                 ctx.data.update(perf={"cpu": 3, "gpu": gpu, "ram": 35},
                                 fps={"fps": fps, "fps_source": "game"})
                 content = screen.render(ctx)
-                gif = encode_content(content, 1024).gif
+                report = encode_content(content, 1024)
+                self.assertTrue(report.changes)
+                self.assertLessEqual(report.bytes, 1024)
+                gif = report.gif
                 self.assertEqual(decode_gif(gif).frames[0].canvas, content.frames[0])
                 palette_end = 13 + 3 * (2 << (gif[10] & 7))
                 code_start = palette_end + 8 + 10  # graphic control + image descriptor

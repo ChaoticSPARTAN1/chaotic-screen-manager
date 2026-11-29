@@ -9,7 +9,7 @@ must be updated whenever a new JSAUX package is adopted.
 | JSAUX E-Ink package | `JSAUX-E-INK-V1.3-Installer.zip` (1.3), sha256 `c28c02b6…4a47ca` | 2026-11-15 | **Required.** Imported at setup by `chaotic-eink/tools/import_jsaux_zip.py` |
 | JSAUX PIXEL package | `JSAUX-PIXEL-V1.3-Installer.zip` (V1.3, build 20261103-v1.3), sha256 `27766b6b…5e95b` | 2026-11-15 | Not needed by Chaotic Pixel; tested side by side and for hand-off |
 | JSAUX-PIXEL source (MIT) | 1.2.0, commit `fb46dc8` | 2026-11-15 | Protocol code derived from it (`chaotic-pixel/NOTICE`) |
-| Chaotic Screen Manager | 0.2.0 (E-Ink 0.1.0 · Pixel 0.1.2 · Launcher 0.2.0 · Installer 0.2.0) | 2026-11-15 | Pixel update tested separately on 2026-11-29. |
+| Chaotic Screen Manager | 0.2.0 (E-Ink 0.1.0 · Pixel 0.1.3 · Launcher 0.2.0 · Installer 0.2.0) | 2026-11-15 | Pixel update tested separately on 2026-11-29. |
 
 ## When JSAUX releases a new version
 
