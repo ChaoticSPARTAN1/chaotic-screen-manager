@@ -143,7 +143,7 @@ class RefreshPolicyTests(unittest.TestCase):
     def test_metric_changes_and_do_not_disturb(self):
         def wobble(t):
             return {"cpu": 40 + (3 if int(t / 10) % 2 else 0), "gpu": 10, "ram": 50}
-        app = FakeApp("system", data={"fps": {"fps": 60}})
+        app = FakeApp("system", data={"fps": {"fps": 60}}, do_not_disturb=False)
         run(app, 31, perf_fn=wobble)
         busy = len(app.hw.shown)
         self.assertEqual(busy, 4, "initial reading and three updates")
@@ -151,6 +151,42 @@ class RefreshPolicyTests(unittest.TestCase):
         run(calm, 31, perf_fn=wobble)
         self.assertEqual(len(calm.hw.shown), 1, "changes below 6 points are held")
         self.assertEqual(damp({"cpu": 40}, {"cpu": 47}, 6)["cpu"], 47)
+
+    def test_quiet_threshold_uses_last_rendered_reading(self):
+        app = FakeApp("system", data={"perf": {"cpu": 10}}, do_not_disturb=True)
+        clock = Clock(1000)
+        scheduler = Scheduler(app, clock=clock, mono=clock)
+        self.assertTrue(scheduler.tick())
+
+        clock.t += 1
+        app.providers.data["perf"]["cpu"] = 18
+        self.assertFalse(scheduler.tick())
+        clock.t += 9
+        app.providers.data["perf"]["cpu"] = 14
+        self.assertFalse(scheduler.tick(), "the 18% transient was never put on the dashboard")
+
+        app.providers.data["perf"]["cpu"] = 17
+        self.assertTrue(scheduler.tick())
+        self.assertEqual(len(app.hw.shown), 2)
+
+    def test_system_badge_keeps_dashboard_a_standalone_still(self):
+        app = FakeApp("system")
+        clock = Clock(1000)
+        scheduler = Scheduler(app, clock=clock, mono=clock)
+        self.assertTrue(scheduler.tick())
+        original = app.hw.shown[-1].frames[0]
+        for source in ("codex", "claude"):
+            for state in ("working", "needs_input", "done", "error"):
+                scheduler.badge = Mock(return_value={"state": state, "source": source})
+                clock.t += 1
+                self.assertTrue(scheduler.tick())
+                content = app.hw.shown[-1]
+                self.assertEqual(encode_content(content).frames, 1)
+                x, y, w, h = app.screens.get("system").badge_slot
+                self.assertTrue(content.frames[0].nonbackground_in(x, y, w, h))
+                clean = content.frames[0].copy()
+                clean.rect(x, y, w, h, (0, 0, 0))
+                self.assertEqual(clean.buf, original.buf)
 
     def test_system_throttles_only_telemetry(self):
         app = FakeApp("system", data={"perf": {"cpu": 5}})

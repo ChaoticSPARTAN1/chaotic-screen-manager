@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4 (2026-11-29)
+
+* New configurations enable Do Not Disturb with a six-percentage-point threshold for CPU, GPU and RAM. Existing saved preferences still apply. FPS and display refresh-rate changes continue to update.
+* Do Not Disturb compares incoming readings with the last rendered readings. A spike that passes between dashboard updates can no longer trigger a redraw by itself.
+* On System Monitor, activity badges use a still icon with a colored status pixel. This keeps the whole dashboard on the single-frame encoding when an agent is active.
+* A changed reading still requires a whole-image transfer and may blink during the swap.
+
 ## 0.1.3 (2026-11-29)
 
 * System Monitor sends standalone stills with independent rows of palette indices. This addresses misplaced and broken pixels seen on a physical panel with earlier GIF encodings.

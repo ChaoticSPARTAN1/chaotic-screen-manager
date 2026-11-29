@@ -195,6 +195,14 @@ def composite_badge(content: Content, slot, state: str, source: str) -> Content:
     A still screen becomes a short loop of the sprite's frames.  An animated screen keeps its
     own timing; each of its frames is split at sprite-frame boundaries (bounded by
     MAX_BADGE_FRAMES, else the sprite phase just follows the frame start time)."""
+    if content.label == "system" and not content.animated:
+        # Keep telemetry on the panel's standalone still decoder. A corner
+        # pixel communicates status without animating the whole dashboard.
+        frame = content.frames[0].copy()
+        draw_badge(frame, slot, state, source)
+        x, y, width, height = slot
+        frame.pixel(x + width - 1, y + height - 1, STATE_COLORS.get(state, CODEX_GLYPH))
+        return Content.still(frame, content.label)
     sprite, ms = badge_sprite(state, source)
     n = len(sprite)
     if n == 1 or ms <= 0:

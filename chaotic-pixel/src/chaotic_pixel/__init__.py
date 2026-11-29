@@ -8,4 +8,4 @@ from pathlib import Path as _Path
 try:
     __version__ = (_Path(__file__).resolve().parents[2] / "VERSION").read_text().strip()
 except OSError:  # installed copy without the VERSION file next to src/
-    __version__ = "0.1.3"
+    __version__ = "0.1.4"

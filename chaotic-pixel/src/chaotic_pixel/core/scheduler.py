@@ -60,7 +60,7 @@ class Scheduler:
         self.lock = threading.RLock()
         self._last_key = None
         self._last_render = -1e9
-        self._damped: dict | None = None
+        self._rendered_metrics: dict | None = None
         self._consumer_needs: tuple = ()
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
@@ -143,11 +143,9 @@ class Scheduler:
         if "perf" in screen.needs:
             cur = {**data.get("perf", {}), "fps": data.get("fps", {}).get("fps"),
                    "fps_source": data.get("fps", {}).get("fps_source")}
-            if s.get("do_not_disturb"):
-                self._damped = damp(self._damped, cur, float(s.get("threshold_pp", 6)))
-            else:
-                self._damped = cur
-            ctx.extra["damped"] = self._damped
+            previous = self._rendered_metrics if self.last_view.get("screen") == screen.id else None
+            ctx.extra["damped"] = (damp(previous, cur, float(s.get("threshold_pp", 6)))
+                                   if s.get("do_not_disturb") else cur)
         if screen.minute_animation:
             ctx.land_second = int(ctx.local(now + 0.6).second)
         return ctx
@@ -223,6 +221,9 @@ class Scheduler:
         self.last_view = {"kind": kind, "screen": sid or None, "label": overlay.label if overlay else sid,
                           "badge": badge, "at": now}
         app.hw.show(content, force=repaint)
+        # A transient sample can disappear while waiting for the next permitted
+        # update. Only the metrics actually submitted belong in the baseline.
+        self._rendered_metrics = ctx.extra.get("damped") if screen and content.label == sid else None
         self.served = max(self.served, req)
         return True
 

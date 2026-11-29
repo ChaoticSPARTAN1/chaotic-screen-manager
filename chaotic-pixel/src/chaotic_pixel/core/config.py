@@ -31,7 +31,7 @@ SETTINGS_SCHEMA = obj({
     "timezone": s_str("'system', an IANA zone id, or UTC+HH:MM", default="system"),
     "auto_dst": s_bool(default=True),
     "weather_location": s_str("'Local' (by IP) or a city name", default="Local"),
-    "do_not_disturb": s_bool("hold CPU/GPU/RAM unless they change by threshold_pp", default=False),
+    "do_not_disturb": s_bool("hold CPU/GPU/RAM unless they change by threshold_pp", default=True),
     "threshold_pp": s_int(minimum=0, maximum=50, default=6),
     "min_upload_interval_ms": s_int(minimum=250, maximum=60000, default=250),
     "safety": obj({
