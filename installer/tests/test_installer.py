@@ -6,14 +6,35 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
 from chaotic_installer import checks, plan
 
 REPO = Path(__file__).resolve().parents[2]
+
+
+class DesktopLauncher(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("gio"), "GIO desktop launcher unavailable")
+    def test_launches_sibling_script_from_path_with_spaces(self):
+        with tempfile.TemporaryDirectory(prefix="installer check ") as folder:
+            desktop = Path(folder) / "Install Chaotic.desktop"
+            shutil.copy2(REPO / desktop.name, desktop)
+            script = desktop.with_name("install-gui.sh")
+            script.write_text('#!/bin/sh\n: > "$0.started"\n')
+            script.chmod(0o755)
+            result = subprocess.run(["gio", "launch", str(desktop)], cwd="/", capture_output=True,
+                                    text=True, timeout=5)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            marker = desktop.with_name("install-gui.sh.started")
+            deadline = time.monotonic() + 3
+            while not marker.exists() and time.monotonic() < deadline:
+                time.sleep(0.05)
+            self.assertTrue(marker.exists(), result.stderr)
 
 
 class Plan(unittest.TestCase):

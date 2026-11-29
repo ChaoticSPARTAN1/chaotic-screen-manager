@@ -5,7 +5,7 @@
 Type=Application
 Name=Install Chaotic Screen Manager
 Comment=Guided setup for the JSAUX E-Ink and PIXEL faceplates
-Exec=sh -c 'cd "$(dirname "%k")" && ./install-gui.sh'
+Exec=/usr/bin/python3 -IS -c "import os,sys; from pathlib import Path; from urllib.parse import unquote,urlsplit; p=sys.argv[1]; entry=unquote(urlsplit(p).path) if p.startswith('file://') else p; gui=Path(entry).resolve().with_name('install-gui.sh'); os.execl(gui,str(gui))" %k
 Icon=system-software-install
 Terminal=false
 Categories=Utility;
