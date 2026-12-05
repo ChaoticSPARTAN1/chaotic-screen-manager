@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151a">
+  <meta name="description" content="Watch Magnetic Reveal and set up controller-friendly JSAUX faceplate software on SteamOS.">
+  <title>Magnetic Reveal · Chaotic Screen Manager</title>
+  <style>
+    :root { color-scheme: dark; font-family: "DM Sans", system-ui, sans-serif; color: #f1eee8; background: #10151a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .wrap { max-width: 1120px; margin: auto; padding: 0 clamp(20px, 5vw, 64px); }
+    header, .player-bar, .quality, .downloads { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    header { justify-content: space-between; border-bottom: 1px solid #364049; padding: 1.35rem 0; }
+    header a { color: inherit; text-decoration: none; }
+    header a:first-child { font-weight: 700; }
+    a { color: #f2b581; text-underline-offset: .22em; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid #ffba84; outline-offset: 4px; }
+    h1 { font-size: clamp(2.8rem, 8vw, 5.7rem); line-height: .98; letter-spacing: -.055em; margin: 0 0 1rem; }
+    .intro { padding: clamp(2.4rem, 6vw, 4.5rem) 0 1.8rem; }
+    .intro p { margin: 0; max-width: 49rem; font-size: clamp(1.03rem, 2vw, 1.3rem); color: #c3cbd0; line-height: 1.55; }
+    video { display: block; width: 100%; aspect-ratio: 16/9; background: #080a0c; border: 1px solid #38424b; }
+    .player-bar { justify-content: space-between; padding: .85rem 0 1.1rem; border-bottom: 1px solid #364049; }
+    .quality { gap: .4rem; }
+    .quality[hidden] { display: none; }
+    .quality span { color: #c3cbd0; font-size: .85rem; margin-right: .3rem; }
+    button { border: 1px solid #49525a; border-radius: .35rem; padding: .48rem .8rem; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+    button[aria-pressed="true"] { background: #e4e8e9; border-color: #e4e8e9; color: #10151a; }
+    .downloads { gap: .85rem; font-size: .9rem; }
+    section.info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.6rem; margin: 2rem 0 2.4rem; }
+    h2 { font-size: 1.35rem; margin: 0 0 .6rem; }
+    .info p, details p { line-height: 1.6; color: #c3cbd0; margin: .45rem 0 .7rem; }
+    details { border-top: 1px solid #364049; padding: 1rem 0; }
+    summary { cursor: pointer; width: fit-content; }
+    footer { font-size: .85rem; color: #a8b1b9; padding: 1.2rem 0 2rem; }
+    @media (max-width: 650px) { section.info { grid-template-columns: 1fr; gap: 1.45rem; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="./">Chaotic Screen Manager</a>
+    <a href="https://github.com/ChaoticSPARTAN1/chaotic-screen-manager">View on GitHub ↗</a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Magnetic Reveal</h1>
+      <p>Control the JSAUX Pixel and E-Ink faceplates with a controller in SteamOS Gaming Mode. No Decky plugin required.</p>
+    </div>
+    <video id="film" controls playsinline preload="none" poster="media/magnetic-reveal.jpg" aria-label="Magnetic Reveal, a 31-second faceplate demonstration">
+      <source src="media/magnetic-reveal-1080p.mp4" type="video/mp4">
+      <a href="media/magnetic-reveal-1080p.mp4">Watch the 1080p film</a>
+    </video>
+    <div class="player-bar">
+      <div class="quality" id="quality" role="group" aria-label="Playback resolution" hidden>
+        <span>Play in</span>
+        <button type="button" aria-pressed="true" data-film="media/magnetic-reveal-1080p.mp4">1080p</button>
+        <button type="button" aria-pressed="false" data-film="media/magnetic-reveal-4k.mp4">4K</button>
+      </div>
+      <div class="downloads">
+        <a href="media/magnetic-reveal-1080p.mp4" download>Download 1080p</a>
+        <a href="media/magnetic-reveal-4k.mp4" download>Download 4K</a>
+      </div>
+    </div>
+    <section class="info" aria-label="Project documentation">
+      <div>
+        <h2>Install on SteamOS</h2>
+        <p>Open <strong>Install Chaotic</strong> in Desktop Mode and choose your faceplates. For E-Ink, have the official JSAUX installer ZIP ready.</p>
+        <a href="https://github.com/ChaoticSPARTAN1/chaotic-screen-manager/blob/main/SETUP.md">Read the setup guide</a>
+      </div>
+      <div>
+        <h2>Inside the film</h2>
+        <p>The Pixel clicks into place and lights up with weather, a timer and System Monitor. The E-Ink plate shows a calendar and a flower-to-astronaut photo slideshow.</p>
+        <a href="https://github.com/ChaoticSPARTAN1/chaotic-screen-manager/releases/tag/magnetic-reveal-media-v1">Get the Blender media kit</a>
+      </div>
+    </section>
+    <details>
+      <summary>Film credits</summary>
+      <p>Chaotic Screen Manager by ChaoticSPARTAN1. The film uses adapted <a href="https://gitlab.steamos.cloud/SteamHardware/SteamMachine/cad-release">Steam Machine CAD by Valve</a> under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+      <p>Music is an edited and mixed excerpt of <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600039">“District Four” by K. MacLeod (Incompetech)</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Gerbera photograph by Daderot (CC0). <a href="media/credits.txt">Full film credits and portrait reuse terms</a>.</p>
+    </details>
+  </main>
+  <footer>Independent community software. Unaffiliated with JSAUX or Valve.</footer>
+</div>
+<script>
+  const film = document.querySelector("#film");
+  const quality = document.querySelector("#quality");
+  let restorePosition;
+  quality.hidden = false;
+  for (const button of quality.querySelectorAll("button")) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") === "true") return;
+      const position = film.currentTime;
+      const playing = !film.paused && !film.ended;
+      if (restorePosition) film.removeEventListener("loadedmetadata", restorePosition);
+      restorePosition = () => { if (position > 0) film.currentTime = Math.min(position, film.duration); };
+      film.addEventListener("loadedmetadata", restorePosition, {once: true});
+      film.src = button.dataset.film;
+      film.load();
+      if (playing) film.play().catch(() => {});
+      for (const choice of quality.querySelectorAll("button")) {
+        choice.setAttribute("aria-pressed", String(choice === button));
+      }
+    });
+  }
+</script>
+</body>
+</html>

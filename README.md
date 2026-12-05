@@ -27,6 +27,10 @@ Everything installs under your home folder (no root), so SteamOS updates leave i
 it works with Decky Loader removed. Each screen's app also works on its own. More screen types
 can be added later as a small JSON file (see `chaotic-launcher/README.md`).
 
+## Watch the faceplates
+
+Watch the 31-second *Magnetic Reveal* film in 1080p or 4K, or download a copy for your phone. [Watch the videos](https://chaoticspartan1.github.io/chaotic-screen-manager/)
+
 ## Setup
 
 **Easiest: the guided installer.** In Desktop Mode, download the official **JSAUX E-Ink installer
