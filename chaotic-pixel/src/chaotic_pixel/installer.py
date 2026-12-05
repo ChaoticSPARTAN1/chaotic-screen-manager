@@ -211,8 +211,10 @@ def install(paths, runner, source: Path = REPO_ROOT, dry_run: bool = False, enab
     else:
         actions.append("(private runtime NOT installed: --no-runtime)")
     systemd_ok, refusal = _systemd_allowed(paths, allow_real_systemd)
+    unit = "chaotic-pixel.service"
+    service_steps = [("daemon-reload",), ("enable", unit), ("restart", unit)]
     if enable and systemd_ok:
-        actions += ["systemctl --user daemon-reload", "systemctl --user enable --now chaotic-pixel.service"]
+        actions.extend("systemctl --user " + " ".join(step) for step in service_steps)
     elif enable:
         actions.append(f"(unit NOT enabled: {refusal}; {REFUSAL_HINT})")
     else:
@@ -260,10 +262,15 @@ def install(paths, runner, source: Path = REPO_ROOT, dry_run: bool = False, enab
     out = {"installed": str(vdir), "version": p["version"], "files": p["files"], "stock_snapshot": snap,
            "pruned": pruned, "runtime": rt, "enabled": False}
     if enable and systemd_ok:
-        runner.run(["systemctl", "--user", "daemon-reload"], timeout=20)
-        r = runner.run(["systemctl", "--user", "enable", "--now", "chaotic-pixel.service"], timeout=30)
-        out["enabled"] = r.ok
-        out["enable_output"] = (r.text + r.err).strip()
+        for step in service_steps:
+            result = runner.run(["systemctl", "--user", *step], timeout=30)
+            output = (result.text + result.err).strip()
+            if not result.ok:
+                raise OpError("service_update_failed", f"systemctl --user {' '.join(step)} failed",
+                              hint="Check the user service and rerun the installer.", output=output)
+            if step[0] == "enable":
+                out["enable_output"] = output
+        out["enabled"] = True
     elif enable:
         out["enable_refused"] = f"{refusal}; {REFUSAL_HINT}"
     return out

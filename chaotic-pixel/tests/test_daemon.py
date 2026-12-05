@@ -17,6 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from tests import _util
 from chaotic_pixel.api.client import call
 from chaotic_pixel.core import log
+from chaotic_pixel.core.config import Config
 from chaotic_pixel.core.daemon import App
 from chaotic_pixel.core.owner import DevSystemd, OwnerManager
 from chaotic_pixel.devtools.virtual_panel import VirtualPanel
@@ -376,6 +377,25 @@ class HandbackRollbackTests(DaemonCase):
 
 
 class OpsTests(DaemonCase):
+    def test_brightness_range_reaches_panel_and_survives_config_reload(self):
+        self.assertTrue(self.op("takeover", confirm=True)["ok"])
+        self.assertTrue(self.vp.wait_for(lambda s: s.brightness == 30, 5))
+        self.assertTrue(self.op("update_settings", patch={"brightness_range": "full"})["ok"])
+        self.assertTrue(self.vp.wait_for(lambda s: s.brightness == 100, 5))
+        deadline = time.monotonic() + 3
+        while self.op("get_status")["last_sent_hw_brightness"] != 100:
+            self.assertLess(time.monotonic(), deadline)
+            time.sleep(0.02)
+        self.assertEqual(Config(self.app.config.path).get("settings.brightness_range"), "full")
+        saved = json.loads(self.app.config.path.read_text())
+        self.assertEqual(saved["brightness_range"], "full")
+        self.assertNotIn("brightness_range", saved["settings"])  # accepted by the older settings schema
+        for percent in (45, 1, 0, 100):
+            self.assertEqual(self.op("set_brightness", percent=percent)["hw_brightness"], percent)
+            self.assertTrue(self.vp.wait_for(lambda s: s.brightness == percent, 5))
+        self.assertTrue(self.op("update_settings", patch={"brightness_range": "port"})["ok"])
+        self.assertTrue(self.vp.wait_for(lambda s: s.brightness == 30, 5))
+
     def test_content_ops_reach_the_panel(self):
         self.assertTrue(self.op("takeover", confirm=True)["ok"])
         for name, params in [("set_screen", {"id": "dashboard"}), ("show_text", {"text": "HI", "duration_s": 5}),

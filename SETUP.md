@@ -43,6 +43,11 @@ chaotic-pixel takeover --confirm     # Chaotic takes the panel from the stock Pi
 chaotic-pixel get_status
 ```
 
+To update an existing Pixel installation, open **Install Chaotic** in the new release folder
+and select **Pixel**. The installer restarts the Pixel service and keeps your saved settings.
+In the Pixel app, **Settings → Brightness range → Full panel range (0–100)** lets the brightness
+slider reach hardware level 100.
+
 To go back to the stock app: `chaotic-pixel handback --confirm`.
 
 ## 3. Chaotic Screen Manager (the launcher)

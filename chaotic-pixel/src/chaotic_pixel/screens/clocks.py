@@ -10,7 +10,7 @@ LIVE parity pass; until then they are labelled "not yet compared".
 from __future__ import annotations
 
 from ..gfx import icons
-from ..gfx.canvas import Canvas
+from ..gfx.canvas import Canvas, WHITE
 from ..gfx.fonts import BIG, SMALL, TINY
 from . import widgets as w
 from .base import RenderContext, Screen
@@ -176,11 +176,11 @@ class SystemScreen(Screen):
         c.text(SMALL, 63, 1, "--" if fps is None else str(min(int(fps), 999)), w.GOOD if fps is not None else w.DIM,
                align="right")
         label = "HZ" if m.get("fps_source") == "display" else "FPS"
-        c.text(TINY, 63 - SMALL.measure("000") - 2, 3, label, w.DIM, align="right")
+        c.text(TINY, 63 - SMALL.measure("000") - 2, 3, label, WHITE, align="right")
         for i, (key, lab, color) in enumerate((("gpu", "GPU", w.GPU_C), ("cpu", "CPU", w.CPU_C),
                                                ("ram", "RAM", w.RAM_C))):
             y = 12 + i * 14
-            c.text(TINY, 1, y, lab, w.DIM)
+            c.text(TINY, 1, y, lab, WHITE)
             c.text(SMALL, 63, y - 1, w.pct_text(m.get(key)), w.metric_color(m.get(key)), align="right")
             w.tick_bar(c, 1, y + 7, 21, m.get(key), color, heat=ctx.settings.get("metric_heat", "gradient"))
         return c

@@ -11,8 +11,10 @@ do not touch it.
 ## What it does
 
 * Drives the panel over the DY serial protocol (forked from the MIT JSAUX-PIXEL 1.2.0 codec) with
-  `termios` + `TIOCEXCL` (no pyserial), under the stock power rules: brightness byte capped at 30 on a
-  weak USB port and 80 on a strong one, bright animations at most 8 fps, dedupe and rate limit.
+  `termios` + `TIOCEXCL` (no pyserial). By default the brightness slider scales to level 30 on a
+  weak USB port or 80 on a strong one. Select **Settings → Brightness range → Full panel range**
+  to use levels 0–100 directly. Bright scenes at full brightness can cause a panel on a low-power
+  port to disconnect. Bright animations run at most at 8 fps.
 * Stock screens: Game Session (dashboard), System Monitor, Weather, Clock, Playtime, Countdown,
   Stopwatch, Personalize (your images/GIFs/videos or built-ins), AI Agent (Codex quota). Plus Agents,
   Text, Blank, and user plugin screens/providers (`docs/SCREENS.md`, `docs/PROVIDERS.md`).
@@ -86,7 +88,7 @@ Python download), `doctor --heal` and `upstream_status --check`.
 ```sh
 ./install.sh --dry-run        # show every file and command
 ./install.sh                  # install into ~/.local (unit not enabled)
-./install.sh --enable         # also enable --now chaotic-pixel.service (shadow mode until takeover)
+./install.sh --enable         # enable the service and start it with the installed build
 chaotic-pixel takeover --confirm
 ```
 

@@ -114,7 +114,8 @@ ALLOW_REAL_SYSTEMD = s_bool(default=False, description="run real systemctl --use
 
 @op("app_install", "Install or update from a repo checkout into ~/.local/share/chaotic-pixel (launchers, unit, "
     "desktop entry, stock snapshot, and by default the pinned private CPython; offline -> system Python and a "
-    "doctor warning). The unit is enabled only with enable=true.",
+    "doctor warning). With enable=true the installer enables the unit and starts the installed build, "
+    "restarting a running service.",
     obj({"source": s_str(), "enable": s_bool(default=False), "allow_real_systemd": ALLOW_REAL_SYSTEMD,
          "runtime": s_bool(default=True, description="install the pinned private CPython (false = --no-runtime)"),
          "dry_run": DRY_RUN, "confirm": CONFIRM}),

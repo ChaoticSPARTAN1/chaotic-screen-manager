@@ -278,6 +278,9 @@ const PAGE_RENDER = {
       h("div", { class: "row" }, h("label", {}, "Agent badge", sel("agent.overlay", ["badge", "off"], (s.agent || {}).overlay)),
         h("label", {}, "Supply mode", h("select", { id: "supply", "aria-label": "supply" },
           ...["auto", "weak", "strong"].map((v) => h("option", { value: v, selected: v === r.supply_mode }, v)))),
+        h("label", {}, "Brightness range", h("select", { "data-key": "brightness_range" },
+          h("option", { value: "port", selected: s.brightness_range !== "full" }, "USB port range"),
+          h("option", { value: "full", selected: s.brightness_range === "full" }, "Full panel range (0–100)"))),
         h("label", {}, "Refresh rate shown with no game (0 = auto)", h("input", { type: "number", id: "hz", min: 0, max: 360,
           value: r.refresh_rate_override || 0 }))),
       h("button", { class: "primary", onclick: saveSettings }, "Save")));

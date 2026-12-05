@@ -7,7 +7,7 @@
 #   ./install.sh --dry-run            show every file and command, change nothing
 #   ./install.sh --prefix /tmp/x      install into a scratch HOME (tests, rehearsals)
 #   ./install.sh                      install for real; the unit is NOT enabled
-#   ./install.sh --enable             also daemon-reload + enable --now chaotic-pixel.service
+#   ./install.sh --enable             also enable and (re)start the service with the installed build
 #   ./install.sh --allow-real-systemd with --prefix (or a dev instance): really run systemctl --user
 #                                     (refused by default: a scratch prefix shares the live user manager)
 #   ./install.sh --no-runtime         skip the pinned private CPython download (default: installed;

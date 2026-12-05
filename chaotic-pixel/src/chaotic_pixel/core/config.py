@@ -33,6 +33,8 @@ SETTINGS_SCHEMA = obj({
     "weather_location": s_str("'Local' (by IP) or a city name", default="Local"),
     "do_not_disturb": s_bool("hold CPU/GPU/RAM unless they change by threshold_pp", default=True),
     "threshold_pp": s_int(minimum=0, maximum=50, default=6),
+    "brightness_range": s_enum(["port", "full"], "scale brightness to USB port limits or use panel levels 0–100",
+                               default="port"),
     "min_upload_interval_ms": s_int(minimum=250, maximum=60000, default=250),
     "safety": obj({
         "max_mean_static": s_int("static frames brighter than this mean channel are dimmed", minimum=16,
@@ -144,6 +146,8 @@ class Config:
     def _normalize(self, raw: dict) -> dict:
         data = _deep_merge(DEFAULT_CONFIG, raw)
         settings = data.get("settings") or {}
+        if isinstance(settings, dict) and "brightness_range" in data:
+            settings["brightness_range"] = data.pop("brightness_range")
         if isinstance(settings, dict) and settings.get("ui_theme", "dark") not in UI_THEMES:
             settings = {k: v for k, v in settings.items() if k != "ui_theme"}   # a bad look value -> dark, keep the rest
         data["settings"] = validate(SETTINGS_SCHEMA, settings)
@@ -157,7 +161,7 @@ class Config:
 
     def save(self) -> None:
         with self.lock:
-            text = json.dumps(self.data, indent=2, sort_keys=True) + "\n"
+            text = json.dumps(self.export(), indent=2, sort_keys=True) + "\n"
             if self.path.exists():
                 try:
                     atomic_write(self.path.with_suffix(".json.bak"), self.path.read_bytes())
@@ -204,4 +208,7 @@ class Config:
 
     def export(self) -> dict:
         with self.lock:
-            return copy.deepcopy(self.data)
+            data = copy.deepcopy(self.data)
+            # Older drivers preserve extra top-level keys but reject an unknown key inside settings.
+            data["brightness_range"] = data["settings"].pop("brightness_range")
+            return data

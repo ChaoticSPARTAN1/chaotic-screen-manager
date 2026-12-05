@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5 (2026-12-05)
+
+* In **Settings → Brightness range**, choose **Full panel range (0–100)** to send the slider value directly to the Pixel. The default USB port range still scales to level 30 on weak ports or 80 on strong ports.
+* System Monitor displays the GPU, CPU, RAM and Hz/FPS labels in white.
+* The guided installer and `install.sh --enable` restart the Pixel service after installation so upgrades take effect immediately. Saved brightness and screen preferences carry over.
+
 ## 0.1.4 (2026-11-29)
 
 * New configurations enable Do Not Disturb with a six-percentage-point threshold for CPU, GPU and RAM. Existing saved preferences still apply. FPS and display refresh-rate changes continue to update.

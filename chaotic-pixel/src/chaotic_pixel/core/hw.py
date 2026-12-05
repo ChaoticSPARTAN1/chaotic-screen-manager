@@ -7,8 +7,8 @@ Pipeline for content: frames -> power guard -> palette -> GIF (size budget) ->
 dedupe (SHA-256) -> rate limit (coalescing, latest wins) -> ``upload_gif``.
 
 Safety rules that hold regardless of config:
-* brightness byte = 0 or clamp(round(pct * cap / 100), 5, cap), cap 30 (weak) / 80 (strong),
-  and :data:`HW_BRIGHTNESS_MAX` (80) is enforced again right before the frame is built;
+* brightness stays within the panel's 0–100 range. In USB port mode the slider scales to
+  the stock 30 (weak) or 80 (strong) maximum; in full range it maps directly;
 * the factory-test command (01/F0) is never built here;
 * animations brighter than mean channel 72 run at <= 8 fps; on a weak supply every frame
   lasts >= 250 ms; bright static frames are dimmed to ``safety.max_mean_static``.
@@ -36,7 +36,7 @@ from . import log
 
 LOG = log.get("hw")
 
-HW_BRIGHTNESS_MAX = 80
+HW_BRIGHTNESS_MAX = 100
 CAP = {"weak": 30, "strong": 80}
 GIF_LIMIT = 32768
 BRIGHT_ANIM_MEAN = 72
@@ -45,10 +45,10 @@ WEAK_MIN_DELAY_MS = 250
 FIRST_FRAME_BRIGHTNESS = 5
 
 
-def hw_brightness(percent: int, supply: str) -> int:
-    pct = max(0, min(100, int(percent)))
-    if pct == 0:
-        return 0
+def hw_brightness(percent: int, supply: str, brightness_range: str = "port") -> int:
+    pct = max(0, min(HW_BRIGHTNESS_MAX, int(percent)))
+    if brightness_range == "full" or pct == 0:
+        return pct
     cap = CAP.get(supply, CAP["weak"])
     return max(5, min(cap, round(pct * cap / 100)))
 
@@ -182,6 +182,7 @@ class HardwareController:
         self.power = True
         self.brightness = 100
         self.supply_mode = "auto"
+        self.brightness_range = settings().get("brightness_range", "port")
         self.current: Content | None = None
         self.current_gif: EncodeReport | None = None
         self._transport = None
@@ -208,8 +209,11 @@ class HardwareController:
             return self.supply_mode
         return self.state.supply_detected
 
+    def _brightness_level(self) -> int:
+        return hw_brightness(self.brightness, self.supply, self.brightness_range)
+
     def hw_byte(self) -> int:
-        return hw_brightness(self.brightness, self.supply) if self.power else 0
+        return self._brightness_level() if self.power else 0
 
     def show(self, content: Content, force: bool = False) -> EncodeReport:
         s = self.settings()
@@ -236,6 +240,14 @@ class HardwareController:
             self._commands.append(("brightness", None))
             self._cv.notify_all()
         return self.hw_byte()
+
+    def set_brightness_range(self, mode: str) -> None:
+        with self._cv:
+            if mode == self.brightness_range:
+                return
+            self.brightness_range = mode
+            self._commands.append(("brightness", None))
+            self._cv.notify_all()
 
     def set_supply_mode(self, mode: str) -> None:
         with self._cv:
@@ -294,6 +306,7 @@ class HardwareController:
             "supply_mode": self.supply, "supply_setting": self.supply_mode, "shadow": st.shadow,
             "shadow_reason": st.shadow_reason if st.shadow else None, "power": self.power,
             "brightness": self.brightness, "hw_brightness": self.hw_byte(), "sleeping": st.sleeping,
+            "last_sent_hw_brightness": st.last_hw_brightness,
             "last_upload": st.last_upload, "last_error": st.last_error, "uploads": st.uploads,
             "skipped_duplicates": st.skipped_duplicates,
         }
@@ -378,7 +391,7 @@ class HardwareController:
             self._transport.exchange(frame)
 
     def _send_brightness(self) -> None:
-        value = self.hw_byte() if self.power else hw_brightness(self.brightness, self.supply)
+        value = self._brightness_level()
         self._send(guarded_brightness_frame(value))
         self.state.last_hw_brightness = value
 
@@ -494,5 +507,6 @@ class HardwareController:
             if callable(closer):
                 closer()
         self.state.connected = False
+        self.state.last_hw_brightness = None
         self.state.shadow = True
         self.state.shadow_reason = reason

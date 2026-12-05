@@ -140,10 +140,13 @@ def update_settings(app, p):
         raise OpError("invalid_params", str(exc), hint="get_capabilities lists the settings schema") from None
     if "ui_theme" in nested:      # one look for every Chaotic app: write through to the shared file
         theme.save_shared(settings["ui_theme"], app.paths.shared_theme_file)
+    if "brightness_range" in nested:
+        app.hw.set_brightness_range(settings["brightness_range"])
     settings = _with_shared_theme(app, settings)
     if "weather_location" in nested and app.providers.get("weather"):
         app.providers.get("weather")._cache.clear()
-    app.scheduler.force()
+    if nested.keys() != {"brightness_range"}:
+        app.scheduler.force()
     return {"settings": settings}
 
 

@@ -13,7 +13,8 @@ from chaotic_pixel.core import hw
 from chaotic_pixel.core.hw import Content, HardwareController, apply_power_guard, encode_content, hw_brightness
 from chaotic_pixel.devtools.virtual_panel import VirtualPanel
 from chaotic_pixel.devtools.fixtures import fixed_context
-from chaotic_pixel.gfx.canvas import Canvas
+from chaotic_pixel.gfx.canvas import Canvas, WHITE
+from chaotic_pixel.gfx.fonts import SMALL, TINY
 from chaotic_pixel.gfx.gif import decode_gif, repaint_variant
 from chaotic_pixel.protocol.transport import UsbSerialTransport
 from chaotic_pixel.screens.clocks import SystemScreen
@@ -28,17 +29,40 @@ class BrightnessTests(unittest.TestCase):
         self.assertEqual(hw_brightness(100, "strong"), 80)
         self.assertEqual(hw_brightness(1, "strong"), 5)
 
+    def test_full_range_maps_every_slider_position_on_either_port(self):
+        for supply in ("weak", "strong"):
+            for percent in range(101):
+                self.assertEqual(hw_brightness(percent, supply, "full"), percent)
+                self.assertEqual(hw.guarded_brightness_frame(percent), hw.dy_frame.build_brightness(percent))
+
     def test_fuzz_never_above_ceiling(self):
         rnd = random.Random(1)
         for _ in range(5000):
-            v = hw_brightness(rnd.randint(-500, 500), rnd.choice(["weak", "strong", "auto", "bogus"]))
-            self.assertLessEqual(v, hw.HW_BRIGHTNESS_MAX)
+            supply = rnd.choice(["weak", "strong", "auto", "bogus"])
+            v = hw_brightness(rnd.randint(-500, 500), supply)
+            self.assertLessEqual(v, hw.CAP.get(supply, hw.CAP["weak"]))
             hw.guarded_brightness_frame(v)
         with self.assertRaises(ValueError):
-            hw.guarded_brightness_frame(81)
+            hw.guarded_brightness_frame(101)
 
 
 class GuardTests(unittest.TestCase):
+    def test_uploaded_system_monitor_labels_are_white(self):
+        screen = SystemScreen()
+        for source, rate_label in (("display", "HZ"), ("game", "FPS")):
+            with self.subTest(source=source):
+                ctx = fixed_context(screen)
+                ctx.data = {**ctx.data, "fps": {"fps": 60, "fps_source": source}}
+                frame = decode_gif(encode_content(screen.render(ctx)).gif).frames[0].canvas
+                labels = Canvas()
+                labels.text(TINY, 63 - SMALL.measure("000") - 2, 3, rate_label, WHITE, align="right")
+                for y, label in ((12, "GPU"), (26, "CPU"), (40, "RAM")):
+                    labels.text(TINY, 1, y, label, WHITE)
+                for y in range(labels.h):
+                    for x in range(labels.w):
+                        if labels.get(x, y) == WHITE:
+                            self.assertEqual(frame.get(x, y), WHITE, (x, y))
+
     def test_dashboard_stills_match_the_panel_trials(self):
         screen = SystemScreen()
         ctx = fixed_context(screen)
@@ -169,7 +193,8 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(self.vp.state.session_errors, [])
 
     def test_reconnect_restores_power_brightness_frame(self):
-        self.assertTrue(self.vp.wait_for(lambda s: s.power is True, 5))
+        self.hw.set_brightness_range("full")
+        self.assertTrue(self.vp.wait_for(lambda s: s.power is True and s.brightness == 100, 5))
         self.hw.show(Content.still(self._img((0, 200, 0)), "green"))
         self.assertTrue(self.vp.wait_for(lambda s: len(s.gifs) == 1, 5))
         # unplug: every reply dropped -> transport error -> disconnected
@@ -179,7 +204,7 @@ class ControllerTests(unittest.TestCase):
         before = len(self.vp.state.commands)
         self.vp.state.power = None
         self.vp.state.brightness = None
-        self.assertTrue(self.vp.wait_for(lambda s: s.power is True and s.brightness == 30, 10))
+        self.assertTrue(self.vp.wait_for(lambda s: s.power is True and s.brightness == 100, 10))
         self.assertTrue(self.vp.wait_for(lambda s: len(s.gifs) >= 2, 10))
         self.assertGreaterEqual(self.vp.state.begins_skipped, 1)
         self.assertNotEqual(self.vp.state.gifs[0], self.vp.state.gifs[-1])

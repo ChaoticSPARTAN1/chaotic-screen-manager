@@ -17,7 +17,7 @@ from chaotic_pixel import installer
 from chaotic_pixel.core import fsbrowse
 from chaotic_pixel.core.assets import AssetStore
 from chaotic_pixel.core.registry import OpError
-from chaotic_pixel.core.spawn import FakeRunner, Runner
+from chaotic_pixel.core.spawn import FakeRunner, Result, Runner
 from chaotic_pixel.gfx.canvas import Canvas
 from chaotic_pixel.gfx.gif import decode_gif
 from chaotic_pixel.gfx.png import encode_png
@@ -315,7 +315,24 @@ class InstallTests(unittest.TestCase):
         p, _ = self._install_sh(fake, "--enable", "--no-runtime", "--allow-real-systemd")
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertEqual(log.read_text().splitlines(),
-                         ["--user daemon-reload", "--user enable --now chaotic-pixel.service"])
+                         ["--user daemon-reload", "--user enable chaotic-pixel.service",
+                          "--user restart chaotic-pixel.service"])
+
+    def test_failed_service_update_stops_install_and_can_be_retried(self):
+        unit = "chaotic-pixel.service"
+        commands = [("systemctl", "--user", "daemon-reload"),
+                    ("systemctl", "--user", "enable", unit), ("systemctl", "--user", "restart", unit)]
+        for index, command in enumerate(commands):
+            with self.subTest(command=command):
+                runner = FakeRunner(script={command: Result(1, stderr=b"service error")})
+                with self.assertRaises(OpError) as caught:
+                    installer.install(self.paths, runner, enable=True, allow_real_systemd=True, runtime=False)
+                self.assertEqual(caught.exception.error, "service_update_failed")
+                self.assertEqual([tuple(c) for c in runner.calls if c[0] == "systemctl"], commands[:index+1])
+        runner = FakeRunner()
+        self.assertTrue(installer.install(self.paths, runner, enable=True, allow_real_systemd=True,
+                                          runtime=False)["enabled"])
+        self.assertEqual([tuple(c) for c in runner.calls if c[0] == "systemctl"], commands)
 
     def test_systemd_guard_on_rollback_uninstall_and_dev(self):
         runner = FakeRunner()
@@ -332,7 +349,7 @@ class InstallTests(unittest.TestCase):
         finally:
             os.environ.pop("CHAOTIC_PIXEL_HOME")
         installer.install(self.paths, runner, enable=True, allow_real_systemd=True)
-        self.assertIn(["systemctl", "--user", "enable", "--now", "chaotic-pixel.service"], runner.calls)
+        self.assertIn(["systemctl", "--user", "restart", "chaotic-pixel.service"], runner.calls)
 
     def test_uninstall_guards_and_rollback(self):
         installer.install(self.paths, FakeRunner())

@@ -129,8 +129,8 @@ def set_power(app, p):
     return {"power": p["on"]}
 
 
-@op("set_brightness", "Brightness 0-100 percent (persisted). Returns the hardware byte: weak supply caps at 30, "
-    "strong at 80; non-zero values are at least 5.", obj({"percent": s_int(minimum=0, maximum=100)}, ["percent"]),
+@op("set_brightness", "Save brightness (0–100 percent). Full range sends the selected level directly. USB port range scales "
+    "to 30 on weak ports or 80 on strong ports.", obj({"percent": s_int(minimum=0, maximum=100)}, ["percent"]),
     hardware=True, idempotent=True)
 def set_brightness(app, p):
     hw_byte = app.hw.set_brightness(p["percent"])
@@ -138,7 +138,7 @@ def set_brightness(app, p):
     return {"percent": p["percent"], "hw_brightness": hw_byte, "supply_mode": app.hw.supply}
 
 
-@op("set_supply_mode", "USB supply mode for the brightness cap: auto (by bus port), weak (30) or strong (80).",
+@op("set_supply_mode", "USB supply profile for content and port-limited brightness. Auto detects the port.",
     obj({"mode": s_enum(["auto", "weak", "strong"])}, ["mode"]), hardware=True, idempotent=True)
 def set_supply_mode(app, p):
     app.hw.set_supply_mode(p["mode"])

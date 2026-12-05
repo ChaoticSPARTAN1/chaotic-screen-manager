@@ -116,7 +116,7 @@ fi
 if want pixel; then
     say "Pixel faceplate (USB-C LED matrix)"
     if [ "$DRY" = 1 ]; then
-        run "$HERE/chaotic-pixel/install.sh" --dry-run
+        run "$HERE/chaotic-pixel/install.sh" --dry-run --enable
     else
         run "$HERE/chaotic-pixel/install.sh" --enable
     fi

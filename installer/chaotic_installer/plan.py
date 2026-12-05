@@ -82,7 +82,7 @@ def review(c: Choices) -> list[tuple[str, str]]:
         rows.append(("E-Ink faceplate", "Copies JSAUX's files out of your zip (each one verified) and installs Chaotic E-Ink."
                      + (" The panel switches to Chaotic; the stock app is paused, not removed." if c.takeover else "")))
     if c.pixel:
-        rows.append(("Pixel faceplate", "Installs Chaotic Pixel and its own Python runtime (one download)."
+        rows.append(("Pixel faceplate", "Installs Chaotic Pixel and its Python runtime, then starts the updated Pixel service."
                      + (" The panel switches to Chaotic; the stock app is paused, not removed." if c.takeover else "")))
     look = {"dark": " Chaotic windows use the dark look.", "light": " Chaotic windows use the light look.",
             "system": " Chaotic windows follow Desktop Mode's light or dark look."}.get(c.theme or "", "")
