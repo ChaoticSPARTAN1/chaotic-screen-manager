@@ -33,11 +33,10 @@ Watch the 31-second *Magnetic Reveal* film in 1080p or 4K, or download a copy fo
 
 ## Setup
 
-**Easiest: the guided installer.** In Desktop Mode, download the official **JSAUX E-Ink installer
-zip** into Downloads (only needed for the E-Ink part): on JSAUX's
-[Steam Machine faceplate app page](https://jsaux.com/pages/steam-machine-faceplate-app-installation-guide), get
-**"JSAUX E-INK Program Package - Steam OS (V1.3)"** (`JSAUX-E-INK-V1.3-Installer.zip`). Then open this folder and
-double-click **Install Chaotic** (or run `./install-gui.sh`). It checks your machine, finds the
+**Guided installer.** If you have an E-Ink faceplate, save the **JSAUX E-Ink v1.3 for SteamOS** ZIP to
+Downloads and leave it zipped. Pixel-only setups can go straight to the installer. [Download the JSAUX E-Ink v1.3 ZIP](https://drive.usercontent.google.com/download?id=1V_KQPHf4B26ZxxHuSbOAzSUfw6BeHQ6w&export=download)
+
+In Desktop Mode, open this folder and double-click **Install Chaotic** (or run `./install-gui.sh`). It checks your machine, finds the
 zip, lets you pick your screens and options, shows exactly what will happen, then installs
 everything: the Steam (Gaming Mode) shortcut and its artwork included.
 

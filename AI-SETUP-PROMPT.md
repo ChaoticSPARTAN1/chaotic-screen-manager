@@ -30,8 +30,8 @@ a. Check the machine: SteamOS version, /usr/bin/python3, tkinter, rsvg-convert, 
    Compare with COMPATIBILITY.md and tell me about any differences.
 b. Ask me which faceplates I have (E-Ink, Pixel, or both).
 c. E-Ink: find the official JSAUX E-Ink installer zip (usually ~/Downloads/JSAUX-E-INK-V*-Installer.zip).
-   If it's missing, ask me to download "JSAUX E-INK Program Package - Steam OS" from
-   https://jsaux.com/pages/steam-machine-faceplate-app-installation-guide
+   If it's missing, ask me to save JSAUX-E-INK-V1.3-Installer.zip (SteamOS v1.3) in Downloads from
+   https://drive.usercontent.google.com/download?id=1V_KQPHf4B26ZxxHuSbOAzSUfw6BeHQ6w&export=download
    then import it with chaotic-eink/tools/import_jsaux_zip.py.
    If the import is refused, stop: that JSAUX version hasn't been tested.
 d. Run ./setup.sh --dry-run with the right --only and --eink-zip options. Show me the output,

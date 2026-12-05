@@ -10,10 +10,9 @@ own folder has a `--dry-run` preview.
 ## 0. Before you start
 
 - SteamOS 3.9 or newer, or another systemd Linux. [COMPATIBILITY.md](COMPATIBILITY.md) lists what has been tested.
-- For the E-Ink part, download the official **JSAUX E-Ink installer zip** from JSAUX's
-  [Steam Machine faceplate app page](https://jsaux.com/pages/steam-machine-faceplate-app-installation-guide):
-  **"JSAUX E-INK Program Package - Steam OS (V1.3)"**, saved as for example `~/Downloads/JSAUX-E-INK-V1.3-Installer.zip`.
-  The PIXEL package is not needed.
+- **E-Ink requires JSAUX E-Ink v1.3 for SteamOS.** Save `JSAUX-E-INK-V1.3-Installer.zip` in `~/Downloads/` and leave it zipped. The guided installer imports the files it needs. [Download the JSAUX E-Ink v1.3 ZIP](https://drive.usercontent.google.com/download?id=1V_KQPHf4B26ZxxHuSbOAzSUfw6BeHQ6w&export=download)
+  Google Drive may ask you to confirm the download. [View the official file on Google Drive](https://drive.google.com/file/d/1V_KQPHf4B26ZxxHuSbOAzSUfw6BeHQ6w/view?usp=sharing)
+- **Pixel only.** Select Pixel in the guided installer. No JSAUX download is required.
 - Optional: `tkinter` (for the launcher and E-Ink menu windows), `rsvg-convert` (for icons and
   Steam art) and `qml6` with Qt WebEngine (for the photo album window; without it the album
   manager opens in your browser). All three are present on SteamOS.

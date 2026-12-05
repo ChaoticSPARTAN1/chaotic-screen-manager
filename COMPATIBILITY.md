@@ -6,7 +6,7 @@ must be updated whenever a new JSAUX package is adopted.
 | Component | Version | Tested | Notes |
 |---|---|---|---|
 | SteamOS | 3.9.5 (build 20261023.100) | 2026-11-15 | Valve Steam Machine; Steam's Deck UI and Desktop Mode |
-| JSAUX E-Ink package | `JSAUX-E-INK-V1.3-Installer.zip` (1.3), sha256 `c28c02b6…4a47ca` | 2026-11-15 | **Required.** Imported at setup by `chaotic-eink/tools/import_jsaux_zip.py` |
+| JSAUX E-Ink package | [JSAUX-E-INK-V1.3-Installer.zip](https://drive.usercontent.google.com/download?id=1V_KQPHf4B26ZxxHuSbOAzSUfw6BeHQ6w&export=download) (SteamOS v1.3), sha256 `c28c02b6…4a47ca` | 2026-11-15 | **Required.** Imported at setup by `chaotic-eink/tools/import_jsaux_zip.py` |
 | JSAUX PIXEL package | `JSAUX-PIXEL-V1.3-Installer.zip` (V1.3, build 20261103-v1.3), sha256 `27766b6b…5e95b` | 2026-11-15 | Not needed by Chaotic Pixel; tested side by side and for hand-off |
 | JSAUX-PIXEL source (MIT) | 1.2.0, commit `fb46dc8` | 2026-11-15 | Protocol code derived from it (`chaotic-pixel/NOTICE`) |
 | Chaotic Screen Manager | 0.2.0 (E-Ink 0.1.0 · Pixel 0.1.5 · Launcher 0.2.0 · Installer 0.2.0) | 2026-11-15 | Pixel brightness and System Monitor text tested on 2026-12-05. |
